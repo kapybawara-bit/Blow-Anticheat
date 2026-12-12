@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOW Anticheat — Panel</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3f5f9}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.pb:hover{background:#1748c4 !important}
+.gb:hover{border-color:#1f5eea !important;color:#1f5eea !important}
+.nb:hover{background:#eef3fe !important;color:#1f5eea !important}
+.rw:hover{background:#f8fafc}
+.inp:focus{outline:none;border-color:#1f5eea !important;box-shadow:0 0 0 4px rgba(31,94,234,.12)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.up{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1) both}.spin{animation:spin .8s linear infinite}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc-template">
+
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #111827; background: #f3f5f9; min-height: 100vh">
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 480px; min-height: 360px; background: #0f172a; color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 48px; box-sizing: border-box">
+<div style="position: absolute; right: -120px; bottom: -120px; width: 520px; height: 520px; background: radial-gradient(closest-side, rgba(31,94,234,.55), transparent); pointer-events: none"></div>
+<a href="/" style="display: flex; align-items: center; gap: 10px; position: relative"><svg viewBox="100 140 830 750" width="30" height="27" fill="#7aa2ff" aria-hidden="true"><polygon points="550,150 510,295 260,555 112,632 172,468 400,225"/><polygon points="818,172 570,592 172,880 425,448"/><polygon points="912,392 868,540 622,800 472,872 533,710 762,465"/></svg><span style="font-weight: 700; font-size: 18px">BLOW</span><span style="font-weight: 600; font-size: 11px; letter-spacing: 1.2px; color: #7aa2ff">ANTICHEAT</span></a>
+<div style="position: relative; max-width: 440px">
+<h1 style="margin: 0; font-weight: 700; font-size: 44px; line-height: 1.08; letter-spacing: -1.2px">Your server.<br>Your licenses.<br>One panel.</h1>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #b6c2d9">Buy a license, protect your FiveM server, reset HWIDs and keep every invoice in one place.</p>
+</div>
+<div style="position: relative; font-size: 13px; color: #8391ab">© 2026 BLOW Anticheat</div>
+</div>
+<div style="flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+<form class="up" onSubmit="{{ submit }}" style="width: 100%; max-width: 400px">
+<h2 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">{{ formTitle }}</h2>
+<p style="margin: 8px 0 0; font-size: 15px; color: #5b6575">{{ formSub }}</p>
+<label for="u" style="display: block; margin-top: 28px; font-size: 14px; font-weight: 600">Username</label>
+<input id="u" class="inp" value="{{ user }}" onChange="{{ onUser }}" autocomplete="username" placeholder="Your username" style="margin-top: 8px; width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #d5dce6; border-radius: 10px; font-size: 15px; background: #fff">
+<div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline"><label for="pw" style="font-size: 14px; font-weight: 600">Password</label></div>
+<input id="pw" class="inp" type="password" value="{{ pass }}" onChange="{{ onPass }}" autocomplete="{{ pwAuto }}" placeholder="••••••••" style="margin-top: 8px; width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #d5dce6; border-radius: 10px; font-size: 15px; background: #fff">
+<label style="margin-top: 16px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #3d4656"><input type="checkbox" checked="{{ remember }}" onChange="{{ onRemember }}" style="width: 18px; height: 18px; accent-color: #1f5eea"> Keep me signed in</label>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top: 14px; background: #fde2e2; color: #a61b22; font-size: 14px; padding: 10px 12px; border-radius: 9px">{{ err }}</div></sc-if>
+<button type="submit" class="pb" style="margin-top: 22px; width: 100%; height: 50px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-size: 15px; font-weight: 600">{{ submitLabel }}</button>
+<button type="button" onClick="{{ openDiscord }}" class="gb" style="margin-top: 10px; width: 100%; height: 50px; border: 1px solid #d5dce6; border-radius: 10px; background: #fff; color: #111827; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#5865f2" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1a15 15 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.8 0l.4.3-1.7.8 1.1 1.7a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.8-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Continue with Discord</button>
+<p style="margin: 22px 0 0; font-size: 14px; color: #5b6575; text-align: center">{{ switchText }} <button type="button" onClick="{{ toggleMode }}" style="border: 0; background: none; padding: 0; color: #1f5eea; font-weight: 600; font-size: 14px">{{ switchLink }}</button></p>
+</form>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ BANNED ============ -->
+<sc-if value="{{ isBannedScreen }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px">
+<div class="pop" style="max-width: 440px; background: #fff; border: 1px solid #f3d0d3; border-radius: 18px; padding: 32px; text-align: center">
+<div style="width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fde2e2; color: #c0262d; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div>
+<h1 style="margin: 18px 0 0; font-size: 24px; font-weight: 700">Your account is banned</h1>
+<p style="margin: 10px 0 0; color: #5b6575; line-height: 1.6">Reason: {{ myBanReason }}</p>
+<button type="button" onClick="{{ logout }}" class="gb" style="margin-top: 22px; height: 44px; padding: 0 20px; border: 1px solid #d5dce6; border-radius: 10px; background: #fff; font-weight: 600">Log out</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ APP SHELL ============ -->
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #fff; border-right: 1px solid #e3e8ef; padding: 22px 16px; display: flex; flex-direction: column; gap: 6px">
+<a href="/" style="display: flex; align-items: center; gap: 9px; padding: 4px 10px 18px"><svg viewBox="100 140 830 750" width="26" height="23" fill="#1f5eea" aria-hidden="true"><polygon points="550,150 510,295 260,555 112,632 172,468 400,225"/><polygon points="818,172 570,592 172,880 425,448"/><polygon points="912,392 868,540 622,800 472,872 533,710 762,465"/></svg><span style="font-weight: 700; font-size: 16px">BLOW</span><span style="font-weight: 600; font-size: 10.5px; letter-spacing: 1.2px; color: #1f5eea">{{ panelTag }}</span></a>
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+<button type="button" class="nb" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button>
+</sc-for>
+<div style="flex: 1"></div>
+<a href="/" class="nb" style="border-radius: 9px; padding: 11px 12px; font-size: 14px; color: #3d4656">← Back to site</a>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-top: 1px solid #eef1f5; margin-top: 8px">
+<span style="{{ avatarStyle }}">{{ initial }}</span>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ displayName }}</b><span style="font-size: 12px; color: #6b7280">{{ roleLabel }}</span></span>
+<button type="button" onClick="{{ logout }}" aria-label="Log out" title="Log out" class="gb" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #e3e8ef; background: #fff; color: #5b6575; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M11 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg></button>
+</div>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 32px 36px 60px; box-sizing: border-box">
+
+<!-- ===== CLIENT: OVERVIEW ===== -->
+<sc-if value="{{ cOverview }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Welcome, {{ displayName }}</h1>
+<p style="margin: 6px 0 0; color: #5b6575">{{ welcomeSub }}</p>
+<sc-if value="{{ noLicenses }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 24px; background: #fff; border: 1px dashed #b9cdf7; border-radius: 16px; padding: 40px 28px; text-align: center">
+<div style="width: 56px; height: 56px; margin: 0 auto; border-radius: 14px; background: #eef3fe; display: flex; align-items: center; justify-content: center"><svg viewBox="100 140 830 750" width="30" height="27" fill="#1f5eea" aria-hidden="true"><polygon points="550,150 510,295 260,555 112,632 172,468 400,225"/><polygon points="818,172 570,592 172,880 425,448"/><polygon points="912,392 868,540 622,800 472,872 533,710 762,465"/></svg></div>
+<h2 style="margin: 18px 0 0; font-size: 22px; font-weight: 700">You haven’t bought anything yet</h2>
+<p style="margin: 8px auto 0; max-width: 420px; color: #5b6575; line-height: 1.6">Pick a plan to get your first license key. It shows up here instantly, ready to paste into your server.cfg.</p>
+<div style="margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap"><button type="button" onClick="{{ goShop }}" class="pb" style="height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 15px">See plans</button><button type="button" onClick="{{ goLicenses }}" class="gb" style="height: 46px; padding: 0 22px; border: 1px solid #d5dce6; border-radius: 10px; background: #fff; color: #111827; font-weight: 600; font-size: 15px">I have a key</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ hasLicenses }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Active licenses</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ myActiveCount }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Best plan</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ myPlan }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Next renewal</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ nextRenewal }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Total spent</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ mySpent }}</div></div>
+</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 2 1 420px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>Your licenses</b><button type="button" onClick="{{ goLicenses }}" style="border: 0; background: none; color: #1f5eea; font-weight: 600; font-size: 14px">Manage →</button></div>
+<sc-for list="{{ myLicenses }}" as="l" hint-placeholder-count="1">
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border: 1px solid #eef1f5; border-radius: 11px; padding: 14px">
+<span style="flex: 1 1 180px; min-width: 0"><b style="display: block">{{ l.server }}</b><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #5b6575">{{ l.keyMasked }}</span></span>
+<span style="font-size: 13px; color: #5b6575">{{ l.plan }} · until {{ l.expires }}</span>
+<span style="{{ l.statusStyle }}">{{ l.status }}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: #0f172a; color: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #7aa2ff">ANOTHER SERVER?</div>
+<b style="font-size: 20px">Add a license for every server you run</b>
+<p style="margin: 0; font-size: 14px; color: #b6c2d9; line-height: 1.6">Each server gets its own key and HWID list.</p>
+<button type="button" onClick="{{ goShop }}" class="pb" style="margin-top: auto; height: 44px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Buy a license</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ===== CLIENT: LICENSES ===== -->
+<sc-if value="{{ cLicenses }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">My licenses</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Keys, servers and HWID resets.</p>
+<form onSubmit="{{ redeem }}" style="margin-top: 22px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 2 1 240px; font-size: 13px; font-weight: 600">Redeem a license key<input class="inp" value="{{ redeemKey }}" onChange="{{ onRedeemKey }}" placeholder="BLOW-XXXX-XXXX-XXXX" style="display: block; font-family: 'Geist Mono', monospace; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 1 1 180px; font-size: 13px; font-weight: 600">Server name<input class="inp" value="{{ redeemServer }}" onChange="{{ onRedeemServer }}" placeholder="My RP Server" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<button type="submit" class="pb" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Redeem</button>
+<sc-if value="{{ hasRedeemErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="flex: 1 1 100%; background: #fde2e2; color: #a61b22; font-size: 14px; padding: 9px 12px; border-radius: 9px">{{ redeemErr }}</div></sc-if>
+</form>
+<sc-if value="{{ noLicenses }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 22px; background: #fff; border: 1px dashed #d5dce6; border-radius: 14px; padding: 32px; text-align: center; color: #5b6575">No licenses yet. <button type="button" onClick="{{ goShop }}" style="border: 0; background: none; padding: 0; color: #1f5eea; font-weight: 600; font-size: 15px">Buy your first one →</button></div>
+</sc-if>
+<sc-if value="{{ hasLicenses }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 22px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 800px">
+<div style="display: grid; grid-template-columns: 1.3fr 1.7fr .8fr 1fr .8fr 1.4fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>Server</span><span>License key</span><span>Plan</span><span>Expires</span><span>Status</span><span></span></div>
+<sc-for list="{{ myLicenses }}" as="l" hint-placeholder-count="2">
+<div class="rw" style="display: grid; grid-template-columns: 1.3fr 1.7fr .8fr 1fr .8fr 1.4fr; gap: 12px; padding: 13px 0; border-top: 1px solid #eef1f5; align-items: center; font-size: 14px">
+<b>{{ l.server }}</b><span style="font-family: 'Geist Mono', monospace; font-size: 13px">{{ l.keyShown }}</span><span>{{ l.plan }}</span><span>{{ l.expires }}</span><span><span style="{{ l.statusStyle }}">{{ l.status }}</span></span>
+<span style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" onClick="{{ l.reveal }}" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">{{ l.revealLabel }}</button><button type="button" onClick="{{ l.resetHwid }}" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">Reset HWID ({{ l.resets }})</button></span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ===== CLIENT: SHOP ===== -->
+<sc-if value="{{ cShop }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Buy / Upgrade</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Pick a plan. Your license appears instantly in “My licenses”. Questions first? <button type="button" onClick="{{ askPurchase }}" style="border: 0; background: none; padding: 0; color: #1f5eea; font-weight: 600; font-size: 15px">Open a purchase ticket →</button></p>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+<div style="{{ p.cardStyle }}">
+<div style="font-weight: 600; font-size: 15px">{{ p.name }}</div>
+<div style="font-weight: 700; font-size: 34px; letter-spacing: -.6px">{{ p.price }}<span style="font-size: 14px; font-weight: 500; color: #6b7280"> / month</span></div>
+<div style="font-size: 14px; color: #5b6575; line-height: 1.7; flex: 1; white-space: pre-line">{{ p.features }}</div>
+<button type="button" onClick="{{ p.buy }}" class="pb" style="height: 46px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Buy {{ p.name }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== CLIENT: BILLING ===== -->
+<sc-if value="{{ cBilling }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Billing</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Your invoices and payments.</p>
+<sc-if value="{{ noInvoices }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 22px; background: #fff; border: 1px dashed #d5dce6; border-radius: 14px; padding: 32px; text-align: center; color: #5b6575">No payments yet.</div></sc-if>
+<sc-if value="{{ hasInvoices }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 22px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 600px">
+<div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr .8fr .8fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>Invoice</span><span>Item</span><span>Date</span><span>Amount</span><span>Status</span></div>
+<sc-for list="{{ myInvoices }}" as="i" hint-placeholder-count="2">
+<div class="rw" style="display: grid; grid-template-columns: 1fr 1.4fr 1fr .8fr .8fr; gap: 12px; padding: 13px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px">{{ i.id }}</span><span>{{ i.item }}</span><span>{{ i.date }}</span><b>{{ i.amount }}</b><span><span style="{{ i.statusStyle }}">{{ i.status }}</span></span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ===== CLIENT: TICKETS ===== -->
+<sc-if value="{{ cTickets }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Support tickets</h1><p style="margin: 6px 0 0; color: #5b6575">Ask about a purchase, report a problem or get help with setup.</p></div>
+<button type="button" onClick="{{ newTicketOpen }}" class="pb" style="height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">+ New ticket</button>
+</div>
+<sc-if value="{{ showNewTicket }}" hint-placeholder-val="{{ false }}">
+<form class="pop" onSubmit="{{ createTicket }}" style="margin-top: 16px; background: #fff; border: 1px solid #b9cdf7; border-radius: 14px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 160px; font-size: 13px; font-weight: 600">Category<select class="inp" value="{{ tCat }}" onChange="{{ onTCat }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"><option value="Purchase">Purchase</option><option value="Support">Support</option><option value="Bug">Bug / false ban</option><option value="Other">Other</option></select></label>
+<label style="flex: 3 1 300px; font-size: 13px; font-weight: 600">Subject<input class="inp" value="{{ tSubj }}" onChange="{{ onTSubj }}" placeholder="e.g. I want to buy Pro for 2 servers" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 1 1 100%; font-size: 13px; font-weight: 600">Message<textarea class="inp" value="{{ tMsg }}" onChange="{{ onTMsg }}" placeholder="Tell us what you need…" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff; font-family: inherit; resize: vertical"></textarea></label>
+<sc-if value="{{ hasTErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="flex: 1 1 100%; background: #fde2e2; color: #a61b22; font-size: 14px; padding: 9px 12px; border-radius: 9px">{{ tErr }}</div></sc-if>
+<div style="flex: 1 1 100%; display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ newTicketClose }}" class="gb" style="height: 40px; padding: 0 14px; border: 1px solid #d5dce6; border-radius: 9px; background: #fff; font-weight: 600">Cancel</button><button type="submit" class="pb" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600">Send ticket</button></div>
+</form>
+</sc-if>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; overflow: hidden">
+<sc-if value="{{ tListEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; color: #6b7280; font-size: 14px">You have no tickets yet.</p></sc-if>
+<sc-for list="{{ tList }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.open }}" style="{{ t.rowStyle }}">
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><b style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.subject }}</b><span style="{{ t.statusStyle }}">{{ t.statusLabel }}</span></span>
+<span style="display: block; margin-top: 4px; font-size: 12.5px; color: #6b7280">{{ t.meta }}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 460px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px">
+<sc-if value="{{ noTSel }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #6b7280; text-align: center; padding: 40px 0">Select a ticket to read it.</p></sc-if>
+<sc-if value="{{ hasTSel }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start">
+<div style="min-width: 0"><b style="font-size: 18px">{{ ts.subject }}</b><div style="margin-top: 4px; font-size: 13px; color: #5b6575">{{ ts.meta }}</div></div>
+<div style="display: flex; gap: 8px; align-items: center"><span style="{{ ts.statusStyle }}">{{ ts.statusLabel }}</span><button type="button" onClick="{{ ts.toggleClose }}" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">{{ ts.closeLabel }}</button></div>
+</div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding-right: 4px">
+<sc-for list="{{ tMsgs }}" as="m" hint-placeholder-count="2">
+<div style="{{ m.wrapStyle }}"><div style="{{ m.bubbleStyle }}"><div style="font-size: 12px; font-weight: 600; opacity: .8">{{ m.author }} · {{ m.time }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.55; white-space: pre-wrap">{{ m.text }}</div></div></div>
+</sc-for>
+</div>
+<form onSubmit="{{ sendReply }}" style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<label for="rpc" style="font-size: 13px; font-weight: 600">Your reply</label>
+<textarea id="rpc" class="inp" value="{{ replyText }}" onChange="{{ onReply }}" placeholder="Write a message…" style="margin-top: 6px; width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff; font-family: inherit; resize: vertical; margin-top: 0"></textarea>
+<div style="display: flex; justify-content: flex-end"><button type="submit" class="pb" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600">Send</button></div>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: OVERVIEW ===== -->
+<sc-if value="{{ oOverview }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Owner overview</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Everything customers bought, live from the panel.</p>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Revenue</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ revenue }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Transactions</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ txCount }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Active licenses</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ activeLic }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Customers</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ custCount }}</div></div>
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #5b6575">Bans</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px">{{ banCount }}</div></div>
+<div style="background: #fef3c7; border: 1px solid #f5d98a; border-radius: 14px; padding: 18px 20px"><div style="font-size: 13px; color: #8a5a00">Tickets waiting</div><div style="margin-top: 6px; font-weight: 700; font-size: 28px; color: #8a5a00">{{ openTickets }}</div></div>
+</div>
+<div style="margin-top: 14px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>Latest transactions</b><button type="button" onClick="{{ goTx }}" style="border: 0; background: none; color: #1f5eea; font-weight: 600; font-size: 14px">All transactions →</button></div>
+<sc-if value="{{ txEmptyAll }}" hint-placeholder-val="{{ true }}"><p style="margin: 16px 0 4px; color: #6b7280">No sales yet. When a customer buys a plan it shows up here.</p></sc-if>
+<sc-for list="{{ latestTx }}" as="t" hint-placeholder-count="3">
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 14px"><span style="flex: 1 1 160px"><b>{{ t.customer }}</b> · {{ t.plan }}</span><span style="color: #6b7280">{{ t.date }}</span><b>{{ t.amount }}</b><span style="{{ t.statusStyle }}">{{ t.status }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: TRANSACTIONS ===== -->
+<sc-if value="{{ oTx }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Transactions</h1><p style="margin: 6px 0 0; color: #5b6575">Every purchase. Refunding also revokes the license.</p></div>
+<label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d5dce6; border-radius: 10px; padding: 0 12px; height: 42px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input aria-label="Search transactions" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search customer, ID, plan" style="border: 0; outline: none; font-size: 14px; width: 220px; background: transparent"></label>
+</div>
+<div style="margin-top: 20px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 820px">
+<div style="display: grid; grid-template-columns: .9fr 1.1fr .8fr .8fr .8fr 1fr .9fr .8fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>ID</span><span>Customer</span><span>Plan</span><span>Amount</span><span>Method</span><span>Date</span><span>Status</span><span></span></div>
+<sc-for list="{{ txFiltered }}" as="t" hint-placeholder-count="3">
+<div class="rw" style="display: grid; grid-template-columns: .9fr 1.1fr .8fr .8fr .8fr 1fr .9fr .8fr; gap: 12px; padding: 13px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px">{{ t.id }}</span><b>{{ t.customer }}</b><span>{{ t.plan }}</span><b>{{ t.amount }}</b><span>{{ t.method }}</span><span style="color: #5b6575">{{ t.date }}</span><span><span style="{{ t.statusStyle }}">{{ t.status }}</span></span><span style="text-align: right"><sc-if value="{{ t.canRefund }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ t.refund }}" style="height: 32px; padding: 0 10px; border-radius: 8px; font-size: 13px; border: 1px solid #f3b4b8; background: #fff; color: #c0262d">Refund</button></sc-if></span></div>
+</sc-for>
+<sc-if value="{{ txEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 0; text-align: center; color: #6b7280; border-top: 1px solid #eef1f5">{{ txEmptyText }}</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: LICENSES ===== -->
+<sc-if value="{{ oLic }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Licenses</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Every customer license. Deactivate one and it stops working right away.</p>
+<div style="margin-top: 20px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 800px">
+<div style="display: grid; grid-template-columns: 1.6fr 1.1fr 1.2fr .7fr .9fr .8fr .9fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>Key</span><span>Customer</span><span>Server</span><span>Plan</span><span>Expires</span><span>Status</span><span></span></div>
+<sc-for list="{{ allLic }}" as="l" hint-placeholder-count="3">
+<div class="rw" style="display: grid; grid-template-columns: 1.6fr 1.1fr 1.2fr .7fr .9fr .8fr .9fr; gap: 12px; padding: 13px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px">{{ l.key }}</span><b>{{ l.customer }}</b><span>{{ l.server }}</span><span>{{ l.plan }}</span><span>{{ l.expires }}</span><span><span style="{{ l.statusStyle }}">{{ l.status }}</span></span><span style="text-align: right"><button type="button" onClick="{{ l.toggle }}" style="{{ l.btnStyle }}">{{ l.btnLabel }}</button></span></div>
+</sc-for>
+<sc-if value="{{ licEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 0; text-align: center; color: #6b7280; border-top: 1px solid #eef1f5">No licenses issued yet.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: BANS ===== -->
+<sc-if value="{{ oBans }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Bans</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Banned panel accounts and banned players. Add a player ban or lift any ban.</p>
+<form onSubmit="{{ addBan }}" style="margin-top: 20px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 1 1 160px; font-size: 13px; font-weight: 600">Player<input class="inp" value="{{ banPlayer }}" onChange="{{ onBanPlayer }}" placeholder="player name / ID" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400"></label>
+<label style="flex: 2 1 220px; font-size: 13px; font-weight: 600">Reason<input class="inp" value="{{ banReason }}" onChange="{{ onBanReason }}" placeholder="e.g. Lua executor" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400"></label>
+<label style="flex: 1 1 160px; font-size: 13px; font-weight: 600">Server<input class="inp" value="{{ banServer }}" onChange="{{ onBanServer }}" placeholder="server name" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400"></label>
+<button type="submit" class="pb" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Ban player</button>
+</form>
+<div style="margin-top: 14px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 720px">
+<div style="display: grid; grid-template-columns: 1.1fr .8fr 1.5fr 1.2fr 1fr .8fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>Name</span><span>Type</span><span>Reason</span><span>Where</span><span>Date</span><span></span></div>
+<sc-for list="{{ bans }}" as="b" hint-placeholder-count="2">
+<div class="rw" style="display: grid; grid-template-columns: 1.1fr .8fr 1.5fr 1.2fr 1fr .8fr; gap: 12px; padding: 13px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center"><b>{{ b.player }}</b><span><span style="{{ b.typeStyle }}">{{ b.type }}</span></span><span>{{ b.reason }}</span><span>{{ b.server }}</span><span style="color: #5b6575">{{ b.date }}</span><span style="text-align: right"><button type="button" onClick="{{ b.unban }}" class="gb" style="height: 32px; padding: 0 12px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">Unban</button></span></div>
+</sc-for>
+<sc-if value="{{ bansEmpty }}" hint-placeholder-val="{{ true }}"><div style="padding: 24px 0; text-align: center; color: #6b7280; border-top: 1px solid #eef1f5">No bans yet.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: KEY GENERATOR ===== -->
+<sc-if value="{{ oGen }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Key generator</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Generate as many license keys as you want. Customers redeem them in their panel.</p>
+<form onSubmit="{{ genKeys }}" style="margin-top: 20px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 1 1 140px; font-size: 13px; font-weight: 600">Plan<select class="inp" value="{{ genPlan }}" onChange="{{ onGenPlan }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"><option value="Starter">Starter</option><option value="Pro">Pro</option><option value="Network">Network</option></select></label>
+<label style="flex: 1 1 110px; font-size: 13px; font-weight: 600">Days<input class="inp" type="number" min="1" max="3650" value="{{ genDays }}" onChange="{{ onGenDays }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 1 1 110px; font-size: 13px; font-weight: 600">How many<input class="inp" type="number" min="1" max="500" value="{{ genQty }}" onChange="{{ onGenQty }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 2 1 200px; font-size: 13px; font-weight: 600">Note (optional)<input class="inp" value="{{ genNote }}" onChange="{{ onGenNote }}" placeholder="e.g. Giveaway December" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<button type="submit" class="pb" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Generate keys</button>
+</form>
+<sc-if value="{{ hasLastGen }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="margin-top: 14px; background: #0f172a; color: #e5ecf7; border-radius: 14px; padding: 16px 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><b style="color: #fff">{{ lastGenTitle }}</b><button type="button" onClick="{{ copyLast }}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; font-weight: 600">{{ copyLabel }}</button></div>
+<div style="margin-top: 10px; max-height: 180px; overflow: auto; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.9; white-space: pre-line">{{ lastGenText }}</div>
+</div>
+</sc-if>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ genFilters }}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{ f.go }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+<div style="margin-top: 10px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px 20px 10px; overflow-x: auto">
+<div style="min-width: 780px">
+<div style="display: grid; grid-template-columns: 1.6fr .7fr .6fr 1.2fr 1fr .9fr .9fr; gap: 12px; padding: 12px 0; font-size: 12.5px; color: #6b7280; font-weight: 500"><span>Key</span><span>Plan</span><span>Days</span><span>Status</span><span>Note</span><span>Created</span><span></span></div>
+<sc-for list="{{ genRows }}" as="k" hint-placeholder-count="3">
+<div class="rw" style="display: grid; grid-template-columns: 1.6fr .7fr .6fr 1.2fr 1fr .9fr .9fr; gap: 12px; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 12.5px">{{ k.key }}</span><span>{{ k.plan }}</span><span>{{ k.days }}</span><span><span style="{{ k.statusStyle }}">{{ k.status }}</span></span><span style="color: #5b6575; font-size: 13px">{{ k.note }}</span><span style="color: #5b6575; font-size: 13px">{{ k.created }}</span><span style="text-align: right"><button type="button" onClick="{{ k.toggle }}" style="{{ k.btnStyle }}">{{ k.btnLabel }}</button></span></div>
+</sc-for>
+<sc-if value="{{ genEmpty }}" hint-placeholder-val="{{ true }}"><div style="padding: 24px 0; text-align: center; color: #6b7280; border-top: 1px solid #eef1f5">No keys here yet.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: TICKETS ===== -->
+<sc-if value="{{ oTickets }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Tickets</h1><p style="margin: 6px 0 0; color: #5b6575">Questions, orders and problems from customers. Reply and close them here.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ tFilters }}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{ f.go }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+</div>
+
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; overflow: hidden">
+<sc-if value="{{ tListEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; color: #6b7280; font-size: 14px">No tickets here.</p></sc-if>
+<sc-for list="{{ tList }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.open }}" style="{{ t.rowStyle }}">
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><b style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.subject }}</b><span style="{{ t.statusStyle }}">{{ t.statusLabel }}</span></span>
+<span style="display: block; margin-top: 4px; font-size: 12.5px; color: #6b7280">{{ t.meta }}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 460px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px">
+<sc-if value="{{ noTSel }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #6b7280; text-align: center; padding: 40px 0">Select a ticket to read it.</p></sc-if>
+<sc-if value="{{ hasTSel }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start">
+<div style="min-width: 0"><b style="font-size: 18px">{{ ts.subject }}</b><div style="margin-top: 4px; font-size: 13px; color: #5b6575">{{ ts.meta }}</div></div>
+<div style="display: flex; gap: 8px; align-items: center"><span style="{{ ts.statusStyle }}">{{ ts.statusLabel }}</span><sc-if value="{{ ts.canOpenCust }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ ts.openCust }}" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">View customer</button></sc-if><button type="button" onClick="{{ ts.toggleClose }}" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">{{ ts.closeLabel }}</button></div>
+</div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding-right: 4px">
+<sc-for list="{{ tMsgs }}" as="m" hint-placeholder-count="2">
+<div style="{{ m.wrapStyle }}"><div style="{{ m.bubbleStyle }}"><div style="font-size: 12px; font-weight: 600; opacity: .8">{{ m.author }} · {{ m.time }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.55; white-space: pre-wrap">{{ m.text }}</div></div></div>
+</sc-for>
+</div>
+<form onSubmit="{{ sendReply }}" style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<label for="rpo" style="font-size: 13px; font-weight: 600">Reply to customer</label>
+<textarea id="rpo" class="inp" value="{{ replyText }}" onChange="{{ onReply }}" placeholder="Write a message…" style="margin-top: 6px; width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff; font-family: inherit; resize: vertical; margin-top: 0"></textarea>
+<div style="display: flex; justify-content: flex-end"><button type="submit" class="pb" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600">Send</button></div>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: VIDEOS ===== -->
+<sc-if value="{{ oVideos }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Detection videos</h1>
+<p style="margin: 6px 0 0; color: #5b6575">Show BLOW catching cheaters. Videos you add here appear on the website under “Detections in action”.</p>
+<form onSubmit="{{ addVideo }}" style="margin-top: 20px; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 2 1 240px; font-size: 13px; font-weight: 600">Title<input class="inp" value="{{ vTitle }}" onChange="{{ onVTitle }}" placeholder="e.g. Lua executor banned in 2 seconds" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 1 1 170px; font-size: 13px; font-weight: 600">Detection<select class="inp" value="{{ vCat }}" onChange="{{ onVCat }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"><option value="Executor">Executor</option><option value="Mod menu">Mod menu</option><option value="Godmode">Godmode</option><option value="Noclip">Noclip</option><option value="Spawner">Spawner</option><option value="Aimbot / ESP">Aimbot / ESP</option><option value="Other">Other</option></select></label>
+<label style="flex: 3 1 320px; font-size: 13px; font-weight: 600">Video link (YouTube, Streamable, Medal…)<input class="inp" value="{{ vUrl }}" onChange="{{ onVUrl }}" placeholder="https://youtube.com/watch?v=…" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="flex: 1 1 100%; font-size: 13px; font-weight: 600">Short description (optional)<input class="inp" value="{{ vDesc }}" onChange="{{ onVDesc }}" placeholder="What happens in the clip" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<sc-if value="{{ hasVErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="flex: 1 1 100%; background: #fde2e2; color: #a61b22; font-size: 14px; padding: 9px 12px; border-radius: 9px">{{ vErr }}</div></sc-if>
+<button type="submit" class="pb" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Add video</button>
+</form>
+<sc-if value="{{ vEmpty }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 14px; background: #fff; border: 1px dashed #d5dce6; border-radius: 14px; padding: 32px; text-align: center; color: #5b6575">No videos yet. Add your first detection clip above.</div></sc-if>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{ videos }}" as="vd" hint-placeholder-count="2">
+<div style="background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<a href="{{ vd.url }}" target="_blank" rel="noopener noreferrer" style="position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #0f172a"><span style="width: 54px; height: 54px; border-radius: 50%; background: #1f5eea; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(31,94,234,.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span style="position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,.12); color: #fff; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px">{{ vd.cat }}</span><span style="position: absolute; right: 10px; bottom: 10px; color: #b6c2d9; font-size: 12px">{{ vd.host }}</span></a>
+<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1"><b>{{ vd.title }}</b><span style="font-size: 13px; color: #5b6575">{{ vd.desc }}</span>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 8px"><button type="button" onClick="{{ vd.up }}" aria-label="Move up" class="gb" style="height: 32px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 13px">↑</button><button type="button" onClick="{{ vd.remove }}" style="height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; border: 1px solid #f3b4b8; background: #fff; color: #c0262d">Delete</button></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== OWNER: CUSTOMERS ===== -->
+<sc-if value="{{ oUsersList }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; letter-spacing: -.6px">Customers</h1><p style="margin: 6px 0 0; color: #5b6575">Everyone who logged in. Click a customer to manage them.</p></div>
+<label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d5dce6; border-radius: 10px; padding: 0 12px; height: 42px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input aria-label="Search customers" value="{{ custQ }}" onChange="{{ onCustQ }}" placeholder="Search by name" style="border: 0; outline: none; font-size: 14px; width: 220px; background: transparent"></label>
+</div>
+<sc-if value="{{ custEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 20px; background: #fff; border: 1px dashed #d5dce6; border-radius: 14px; padding: 32px; text-align: center; color: #5b6575">{{ custEmptyText }}</div></sc-if>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{ customers }}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{ c.open }}" class="gb" style="text-align: left; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; color: #111827"><span style="{{ c.avatarStyle }}">{{ c.initial }}</span><span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">{{ c.name }}</b><span style="font-size: 13px; color: #5b6575">{{ c.via }} · {{ c.count }} license(s) · {{ c.spent }}</span></span><span style="{{ c.statusStyle }}">{{ c.status }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ oUserDetail }}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<button type="button" onClick="{{ closeCust }}" style="border: 0; background: none; padding: 0; color: #1f5eea; font-weight: 600; font-size: 14px">← All customers</button>
+<div style="margin-top: 16px; background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<span style="{{ cu.avatarStyle }}">{{ cu.initial }}</span>
+<div style="flex: 1 1 220px; min-width: 0"><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-weight: 700; font-size: 28px; letter-spacing: -.5px">{{ cu.name }}</h1><span style="{{ cu.statusStyle }}">{{ cu.status }}</span></div><p style="margin: 6px 0 0; color: #5b6575; font-size: 14px">{{ cu.via }} account · joined {{ cu.joined }} · spent {{ cu.spent }}</p><sc-if value="{{ cu.isBanned }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; color: #c0262d; font-size: 14px">Banned {{ cu.banDate }}: {{ cu.banReason }}</p></sc-if></div>
+<sc-if value="{{ cu.isBanned }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ unbanAcc }}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid #b9cdf7; background: #eef3fe; color: #1f5eea; font-weight: 600; font-size: 14px">Unban account</button></sc-if>
+</div>
+
+<sc-if value="{{ cu.notBanned }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ banAcc }}" style="margin-top: 14px; background: #fff; border: 1px solid #f3d0d3; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 1 1 300px; font-size: 13px; font-weight: 600; color: #a61b22">Ban this account — reason<input class="inp" value="{{ accBanReason }}" onChange="{{ onAccBanReason }}" placeholder="e.g. Chargeback, key sharing" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<button type="submit" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: #c0262d; color: #fff; font-weight: 600; font-size: 14px">Ban account</button>
+</form>
+</sc-if>
+
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 2 1 520px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px; overflow-x: auto">
+<b>Licenses</b>
+<sc-if value="{{ cu.noLic }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 4px; color: #6b7280">No licenses. Grant one on the right.</p></sc-if>
+<div style="min-width: 560px">
+<sc-for list="{{ cuLic }}" as="l" hint-placeholder-count="1">
+<div class="rw" style="display: grid; grid-template-columns: 1.6fr 1.1fr .7fr .9fr .8fr 1.3fr; gap: 10px; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 14px; align-items: center; margin-top: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12.5px">{{ l.key }}</span><span>{{ l.server }}</span><span>{{ l.plan }}</span><span>{{ l.expires }}</span><span><span style="{{ l.statusStyle }}">{{ l.status }}</span></span><span style="display: flex; gap: 6px; justify-content: flex-end"><button type="button" onClick="{{ l.extend }}" class="gb" style="height: 30px; padding: 0 9px; border: 1px solid #d5dce6; border-radius: 8px; background: #fff; font-size: 12.5px">+30d</button><button type="button" onClick="{{ l.toggle }}" style="{{ l.btnStyle }}">{{ l.btnLabel }}</button></span></div>
+</sc-for>
+</div>
+<b style="display: block; margin-top: 22px">Payments</b>
+<sc-if value="{{ cu.noInv }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 4px; color: #6b7280">No payments.</p></sc-if>
+<sc-for list="{{ cuInv }}" as="i" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; margin-top: 8px; font-size: 14px"><span style="font-family: 'Geist Mono', monospace; font-size: 12.5px">{{ i.id }}</span><span style="flex: 1">{{ i.item }}</span><span style="color: #5b6575">{{ i.date }}</span><b>{{ i.amount }}</b><span style="{{ i.statusStyle }}">{{ i.status }}</span></div>
+</sc-for>
+</div>
+<form onSubmit="{{ grant }}" style="flex: 1 1 260px; min-width: 0; background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<b>Grant a license</b>
+<label style="font-size: 13px; font-weight: 600">Plan<select class="inp" value="{{ grantPlan }}" onChange="{{ onGrantPlan }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"><option value="Starter">Starter</option><option value="Pro">Pro</option><option value="Network">Network</option></select></label>
+<label style="font-size: 13px; font-weight: 600">Server<input class="inp" value="{{ grantServer }}" onChange="{{ onGrantServer }}" placeholder="Server name" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<label style="font-size: 13px; font-weight: 600">Days<input class="inp" type="number" min="1" max="3650" value="{{ grantDays }}" onChange="{{ onGrantDays }}" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid #d5dce6; border-radius: 9px; font-size: 14px; font-weight: 400; background: #fff"></label>
+<button type="submit" class="pb" style="height: 42px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 14px">Grant for free</button>
+</form>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</sc-if>
+
+<!-- ===== BUY MODAL ===== -->
+<sc-if value="{{ showModal }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 20px">
+<form class="pop" onSubmit="{{ confirmBuy }}" role="dialog" aria-modal="true" aria-labelledby="mt" style="width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 30px 80px -20px rgba(15,23,42,.5)">
+<h2 id="mt" style="margin: 0; font-size: 22px; font-weight: 700">Confirm purchase</h2>
+<p style="margin: 8px 0 0; color: #5b6575; font-size: 14px">You’re buying <b style="color: #111827">BLOW {{ pending.name }}</b> for <b style="color: #111827">{{ pending.price }}</b> / month.</p>
+<label for="srv" style="display: block; margin-top: 18px; font-size: 14px; font-weight: 600">Server name</label>
+<input id="srv" class="inp" value="{{ srvName }}" onChange="{{ onSrv }}" placeholder="My RP Server" style="margin-top: 8px; width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1px solid #d5dce6; border-radius: 10px; font-size: 14px">
+<p style="margin: 12px 0 0; font-size: 12px; color: #6b7280">Prototype checkout — no real payment is taken.</p>
+<div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{ closeModal }}" class="gb" style="height: 42px; padding: 0 16px; border: 1px solid #d5dce6; border-radius: 10px; background: #fff; font-weight: 600">Cancel</button>
+<button type="submit" class="pb" style="height: 42px; padding: 0 18px; border: 0; border-radius: 10px; background: #1f5eea; color: #fff; font-weight: 600">Pay {{ pending.price }}</button>
+</div>
+</form>
+</div>
+</sc-if>
+
+<!-- ===== DISCORD MODAL ===== -->
+<sc-if value="{{ showDiscord }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 20px">
+<form class="pop" onSubmit="{{ discordConfirm }}" role="dialog" aria-modal="true" aria-labelledby="dt" style="width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 30px 80px -20px rgba(15,23,42,.5)">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 12px; background: #eef0ff; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#5865f2" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1a15 15 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.8 0l.4.3-1.7.8 1.1 1.7a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.8-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span><h2 id="dt" style="margin: 0; font-size: 20px; font-weight: 700">Sign in with Discord</h2></div>
+<sc-if value="{{ discordIdle }}" hint-placeholder-val="{{ true }}">
+<label for="dn" style="display: block; margin-top: 18px; font-size: 14px; font-weight: 600">Discord username</label>
+<input id="dn" class="inp" value="{{ discordName }}" onChange="{{ onDiscordName }}" placeholder="your_discord" style="margin-top: 8px; width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1px solid #d5dce6; border-radius: 10px; font-size: 14px">
+<p style="margin: 12px 0 0; font-size: 12px; color: #6b7280; line-height: 1.5">Prototype: on the live site this button sends you to Discord to approve, then brings you back logged in.</p>
+<div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{ closeDiscord }}" class="gb" style="height: 42px; padding: 0 16px; border: 1px solid #d5dce6; border-radius: 10px; background: #fff; font-weight: 600">Cancel</button>
+<button type="submit" style="height: 42px; padding: 0 18px; border: 0; border-radius: 10px; background: #5865f2; color: #fff; font-weight: 600">Authorize</button>
+</div>
+</sc-if>
+<sc-if value="{{ discordBusy }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 22px; display: flex; align-items: center; gap: 12px; color: #3d4656"><span class="spin" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid #e3e8ef; border-top-color: #5865f2; display: inline-block"></span>Connecting your Discord account…</div>
+</sc-if>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; background: #0f172a; color: #fff; padding: 14px 18px; border-radius: 12px; font-size: 14px; box-shadow: 0 20px 40px -12px rgba(15,23,42,.5)">{{ toast }}</div>
+</sc-if>
+
+</div>
+</template>
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/dc-runtime.js"></script>
+<script>
+window.BLOW_API = '/api';
+window.__blowMount = function () { BlowDC.mount('dc-template', "\nclass Component extends DCLogic {\nconstructor(...args) {\nsuper(...args);\nconst db = this.load();\nconst sess = this.loadSession();\nlet screen = 'login', me = '';\nif (sess && sess.role === 'owner') { screen = 'owner'; }\nelse if (sess && sess.user && db.users[sess.user]) { screen = 'client'; me = sess.user; }\nlet goto = '';\ntry { goto = sessionStorage.getItem('blowac-goto') || ''; sessionStorage.removeItem('blowac-goto'); } catch (e) {}\nthis.state = {\ndb: db, screen: screen, me: me, mode: 'login', user: '', pass: '', err: '', remember: true,\nctab: goto === 'tickets' ? 'tickets' : 'overview', otab: 'overview', q: '', goto: goto, pending: null, srvName: '', toast: '', revealed: {},\ndiscord: null, discordName: '', banPlayer: '', banReason: '', banServer: '',\ncustQ: '', selCust: '', accBanReason: '', grantPlan: 'Pro', grantServer: '', grantDays: '30',\ngenPlan: 'Pro', genDays: '30', genQty: '10', genNote: '', lastGen: [], copied: false, genFilter: 'all', redeemKey: '', redeemServer: '', redeemErr: '',\ntSel: '', showNewTicket: false, vTitle: '', vCat: 'Executor', vUrl: '', vDesc: '', vErr: '', tCat: 'Purchase', tSubj: '', tMsg: '', tErr: '', replyText: '', tFilter: 'open'\n};\n}\nhash(str) {\nlet h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;\nfor (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }\nh1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);\nh2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);\nreturn (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);\n}\nload() {\ntry { const raw = localStorage.getItem('blowac-db'); if (raw) { const d = JSON.parse(raw); if (d && d.users) return Object.assign({ bans: [], seq: 1000, keys: [], tickets: [], tseq: 100 }, d); } } catch (e) {}\nreturn { users: {}, bans: [], seq: 1000, keys: [], tickets: [], tseq: 100 };\n}\nsave(db) { try { localStorage.setItem('blowac-db', JSON.stringify(db)); } catch (e) {} }\nloadSession() {\ntry { const raw = localStorage.getItem('blowac-session') || sessionStorage.getItem('blowac-session'); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }\n}\nsaveSession(s, remember) {\ntry {\nlocalStorage.removeItem('blowac-session'); sessionStorage.removeItem('blowac-session');\nif (s) (remember ? localStorage : sessionStorage).setItem('blowac-session', JSON.stringify(s));\n} catch (e) {}\n}\ncommit(db, extra) { this.save(db); this.setState(Object.assign({ db: db }, extra || {})); }\nflash(msg) {\nthis.setState({ toast: msg });\nclearTimeout(this._t);\nthis._t = setTimeout(() => this.setState({ toast: '' }), 2800);\n}\ncomponentDidMount() {\n// Cand datele se schimba din alt tab sau de pe serverul site-ului, panoul se reincarca singur.\nthis._onSync = (e) => { if (!e || !e.key || e.key === 'blowac-db') this.setState({ db: this.load() }); };\ntry { window.addEventListener('storage', this._onSync); window.addEventListener('blowac-sync', this._onSync); } catch (err) {}\n}\ncomponentWillUnmount() { clearTimeout(this._t); clearTimeout(this._d); try { window.removeEventListener('storage', this._onSync); window.removeEventListener('blowac-sync', this._onSync); } catch (err) {} }\ntoday(offsetDays) {\nconst d = new Date(); d.setDate(d.getDate() + (offsetDays || 0));\nreturn d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });\n}\nsignIn(name, role, remember) {\nthis.saveSession(role === 'owner' ? { role: 'owner' } : { role: 'client', user: name }, remember);\nconst go = this.state.goto === 'tickets';\nthis.setState({ screen: role, me: role === 'owner' ? '' : name, user: '', pass: '', err: '', ctab: go ? 'tickets' : 'overview', otab: go ? 'tickets' : 'overview', discord: null, goto: '', showNewTicket: go && role !== 'owner' });\nthis.flash(role === 'owner' ? 'Signed in as owner' : 'Signed in as ' + name);\n}\nrenderVals() {\nconst st = this.state, db = st.db;\nconst OWNER = '19e0c38a76f4b0';\nconst isOwner = st.screen === 'owner';\nconst me = st.me && db.users[st.me] ? db.users[st.me] : null;\nconst fmt = (n) => '\u20ac' + Number(n).toFixed(2);\n\nconst pill = (txt) => {\nconst m = { Active: ['#dcfce7', '#15803d'], Paid: ['#dcfce7', '#15803d'], Refunded: ['#eef1f5', '#3d4656'], Revoked: ['#fde2e2', '#c0262d'], Deactivated: ['#fde2e2', '#c0262d'], Unused: ['#eef3fe', '#1f5eea'], Claimed: ['#dcfce7', '#15803d'], Granted: ['#eef3fe', '#1f5eea'] }[txt] || ['#eef1f5', '#3d4656'];\nreturn 'background: ' + m[0] + '; color: ' + m[1] + '; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap';\n};\nconst avatar = (discord, size) => 'width: ' + size + 'px; height: ' + size + 'px; flex: none; border-radius: 50%; font-weight: 700; display: flex; align-items: center; justify-content: center; ' + (discord ? 'background: #eef0ff; color: #5865f2' : 'background: #eef3fe; color: #1f5eea');\nconst keys = db.keys || [];\nconst setLicActive = (d, key, val) => { Object.keys(d.users).forEach((u) => d.users[u].licenses.forEach((l) => { if (l.key === key) l.active = val; })); (d.keys || []).forEach((k) => { if (k.key === key) k.active = val; }); };\nconst genCounts = { all: keys.length, unused: keys.filter((k) => !k.claimedBy && k.active).length, claimed: keys.filter((k) => k.claimedBy).length, off: keys.filter((k) => !k.active).length };\nconst genFilters = [['all', 'All'], ['unused', 'Unused'], ['claimed', 'Claimed'], ['off', 'Deactivated']].map((f) => ({\nlabel: f[1] + ' (' + genCounts[f[0]] + ')',\nstyle: 'height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (st.genFilter === f[0] ? 'border: 1px solid #1f5eea; background: #eef3fe; color: #1f5eea' : 'border: 1px solid #d5dce6; background: #fff; color: #3d4656'),\ngo: () => this.setState({ genFilter: f[0] })\n}));\nconst genRows = keys.slice().reverse().filter((k) => st.genFilter === 'all' || (st.genFilter === 'unused' && !k.claimedBy && k.active) || (st.genFilter === 'claimed' && k.claimedBy) || (st.genFilter === 'off' && !k.active)).slice(0, 300).map((k) => {\nconst status = !k.active ? 'Deactivated' : k.claimedBy ? 'Claimed' : 'Unused';\nreturn { key: k.key, plan: k.plan, days: k.days, note: k.note || '\u2014', created: k.created,\nstatus: k.claimedBy ? status + ' \u00b7 ' + k.claimedBy : status, statusStyle: pill(status),\nbtnLabel: k.active ? 'Deactivate' : 'Activate',\nbtnStyle: 'height: 30px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; ' + (k.active ? 'border: 1px solid #f3b4b8; background: #fff; color: #c0262d' : 'border: 1px solid #b9cdf7; background: #eef3fe; color: #1f5eea'),\ntoggle: () => { const d = JSON.parse(JSON.stringify(db)); setLicActive(d, k.key, !k.active); this.commit(d); this.flash((k.active ? 'Deactivated ' : 'Activated ') + k.key); }\n};\n});\nconst tickets = db.tickets || [];\nconst tTime = (ts) => { const d0 = new Date(ts); return d0.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + ', ' + d0.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };\nconst openCount = tickets.filter((t) => t.status === 'open').length;\nconst myUnread = tickets.filter((t) => t.user === st.me && t.status === 'answered' && !t.seenByUser).length;\nconst tStatus = { open: ['Waiting for staff', '#fef3c7', '#a16207'], answered: ['Answered', '#dcfce7', '#15803d'], closed: ['Closed', '#eef1f5', '#3d4656'] };\nconst tPill = (stt) => 'background: ' + tStatus[stt][1] + '; color: ' + tStatus[stt][2] + '; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap';\nconst tLabel = (stt, ownerView) => stt === 'open' ? (ownerView ? 'Needs reply' : 'Waiting for staff') : stt === 'answered' ? (ownerView ? 'Answered' : 'New reply') : 'Closed';\nconst tView = isOwner ? tickets.filter((t) => st.tFilter === 'all' || t.status === st.tFilter) : tickets.filter((t) => t.user === st.me);\nconst tSorted = tView.slice().sort((x, y) => y.updated - x.updated);\nconst tSelObj = tickets.find((t) => t.id === st.tSel && (isOwner || t.user === st.me)) || null;\nconst mutT = (id, fn) => { const d = JSON.parse(JSON.stringify(db)); const t = d.tickets.find((x) => x.id === id); if (t) fn(t, d); this.commit(d); };\nconst tList = tSorted.map((t) => ({\nsubject: '#' + t.id + ' \u00b7 ' + t.subject, statusLabel: tLabel(t.status, isOwner), statusStyle: tPill(t.status),\nmeta: (isOwner ? t.user + ' \u00b7 ' : '') + t.category + ' \u00b7 ' + tTime(t.updated),\nrowStyle: 'display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eef1f5; padding: 14px 16px; color: #111827; ' + (st.tSel === t.id ? 'background: #eef3fe' : 'background: #fff'),\nopen: () => { this.setState({ tSel: t.id, replyText: '' }); if (!isOwner && t.status === 'answered' && !t.seenByUser) mutT(t.id, (x) => { x.seenByUser = true; }); }\n}));\nconst tFilters = [['open', 'Needs reply'], ['answered', 'Answered'], ['closed', 'Closed'], ['all', 'All']].map((f) => ({\nlabel: f[1] + ' (' + (f[0] === 'all' ? tickets.length : tickets.filter((t) => t.status === f[0]).length) + ')',\nstyle: 'height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (st.tFilter === f[0] ? 'border: 1px solid #1f5eea; background: #eef3fe; color: #1f5eea' : 'border: 1px solid #d5dce6; background: #fff; color: #3d4656'),\ngo: () => this.setState({ tFilter: f[0], tSel: '' })\n}));\nconst tsv = tSelObj ? {\nsubject: '#' + tSelObj.id + ' \u00b7 ' + tSelObj.subject, meta: (isOwner ? 'From ' + tSelObj.user + ' \u00b7 ' : '') + tSelObj.category + ' \u00b7 opened ' + tTime(tSelObj.created),\nstatusLabel: tLabel(tSelObj.status, isOwner), statusStyle: tPill(tSelObj.status),\ncloseLabel: tSelObj.status === 'closed' ? 'Reopen' : 'Close ticket',\ntoggleClose: () => { mutT(tSelObj.id, (t) => { t.status = t.status === 'closed' ? 'open' : 'closed'; t.updated = Date.now(); }); this.flash(tSelObj.status === 'closed' ? 'Ticket reopened' : 'Ticket closed'); },\ncanOpenCust: !!db.users[tSelObj.user], openCust: () => this.setState({ otab: 'users', selCust: tSelObj.user, tSel: '' })\n} : { subject: '', meta: '', statusLabel: '', statusStyle: '', closeLabel: '', toggleClose: () => {}, canOpenCust: false, openCust: () => {} };\nconst tMsgs = tSelObj ? tSelObj.msgs.map((m) => {\nconst mine = isOwner ? m.from === 'owner' : m.from === 'user';\nconst sys = m.from === 'system';\nreturn { author: sys ? 'BLOW' : m.from === 'owner' ? 'BLOW Staff' : tSelObj.user, time: tTime(m.ts), text: m.text,\nwrapStyle: 'display: flex; ' + (sys ? 'justify-content: center' : mine ? 'justify-content: flex-end' : 'justify-content: flex-start'),\nbubbleStyle: 'max-width: 82%; border-radius: 12px; padding: 10px 12px; ' + (sys ? 'background: #f3f5f9; color: #3d4656; border: 1px dashed #d5dce6' : mine ? 'background: #1f5eea; color: #fff' : 'background: #eef1f5; color: #111827') };\n}) : [];\nconst navBase = 'text-align: left; border: 0; border-radius: 9px; padding: 11px 12px; font-size: 14px; font-weight: 500; ';\nconst mkNav = (items, cur, key) => items.map((it) => ({\nlabel: it[1],\nstyle: navBase + (cur === it[0] ? 'background: #eef3fe; color: #1f5eea; font-weight: 600' : 'background: transparent; color: #3d4656'),\ngo: () => this.setState({ [key]: it[0], selCust: '', tSel: '', replyText: '', showNewTicket: false })\n}));\nconst nav = isOwner\n? mkNav([['overview', 'Overview'], ['tickets', 'Tickets' + (openCount ? ' (' + openCount + ')' : '')], ['tx', 'Transactions'], ['lic', 'Licenses'], ['gen', 'Key generator'], ['videos', 'Videos'], ['bans', 'Bans'], ['users', 'Customers']], st.otab, 'otab')\n: mkNav([['overview', 'Overview'], ['licenses', 'My licenses'], ['shop', 'Buy / Upgrade'], ['tickets', 'Tickets' + (myUnread ? ' (' + myUnread + ')' : '')], ['billing', 'Billing']], st.ctab, 'ctab');\n\n// ---- client data\nconst myLic = me ? me.licenses : [];\nconst myLicenses = myLic.map((l, i) => {\nconst shown = !!st.revealed[l.key];\nconst masked = l.key.slice(0, 9) + '\u2022\u2022\u2022\u2022-\u2022\u2022\u2022\u2022';\nconst status = l.active ? 'Active' : 'Deactivated';\nreturn {\nserver: l.server, plan: l.plan, expires: l.expires, status: status, statusStyle: pill(status), resets: l.resets || 0,\nkeyMasked: masked, keyShown: shown ? l.key : masked, revealLabel: shown ? 'Hide key' : 'Show key',\nreveal: () => this.setState({ revealed: Object.assign({}, st.revealed, { [l.key]: !shown }) }),\nresetHwid: () => {\nif (!l.active) { this.flash('This license is deactivated'); return; }\nconst d = JSON.parse(JSON.stringify(db)); d.users[st.me].licenses[i].resets = (l.resets || 0) + 1;\nthis.commit(d); this.flash('HWID reset for ' + l.server);\n}\n};\n});\nconst myInv = me ? me.invoices : [];\nconst activeMine = myLic.filter((l) => l.active);\nconst rank = { Starter: 1, Pro: 2, Network: 3 };\nconst best = activeMine.reduce((b, l) => (!b || rank[l.plan] > rank[b] ? l.plan : b), '');\nconst planDefs = [\n{ name: 'Starter', price: 4.99, features: '\u2713 Core detections\\n\u2713 Auto kick & ban\\n\u2713 Discord logs', hl: false },\n{ name: 'Pro', price: 9.99, features: '\u2713 Everything in Starter\\n\u2713 HWID bans\\n\u2713 Screenshot evidence\\n\u2713 Staff web panel', hl: true },\n{ name: 'Network', price: 14.99, features: '\u2713 Multiple servers\\n\u2713 Shared ban list\\n\u2713 Priority support', hl: false }\n];\nconst plans = planDefs.map((p) => ({\nname: p.name, price: fmt(p.price), features: p.features,\ncardStyle: 'background: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; ' + (p.hl ? 'border: 1.5px solid #1f5eea; box-shadow: 0 0 0 4px rgba(31,94,234,.08)' : 'border: 1px solid #e3e8ef'),\nbuy: () => this.setState({ pending: p, srvName: '' })\n}));\n\n// ---- owner data\nconst allTx = [], allLic = [];\nObject.keys(db.users).forEach((u) => {\nconst acc = db.users[u];\nacc.invoices.forEach((inv, ii) => allTx.push(Object.assign({ customer: u, _u: u, _i: ii }, inv)));\nacc.licenses.forEach((l, li) => allLic.push(Object.assign({ customer: u, _u: u, _i: li }, l)));\n});\nallTx.sort((a, b) => b.ts - a.ts);\nconst q = st.q.trim().toLowerCase();\nconst txRows = allTx.map((t) => ({\nid: t.id, customer: t.customer, plan: t.plan, amount: fmt(t.amount), method: t.method, date: t.date, status: t.status, statusStyle: pill(t.status),\ncanRefund: t.status === 'Paid',\nrefund: () => {\nconst d = JSON.parse(JSON.stringify(db)); const acc = d.users[t._u];\nacc.invoices[t._i].status = 'Refunded';\nacc.licenses.forEach((l) => { if (l.key === t.key) l.active = false; });\nthis.commit(d); this.flash('Refunded ' + t.id + ' \u2014 license revoked');\n}\n}));\nconst txFiltered = txRows.filter((t) => !q || (t.id + ' ' + t.customer + ' ' + t.plan).toLowerCase().includes(q));\nconst revenue = allTx.filter((t) => t.status === 'Paid').reduce((a, t) => a + t.amount, 0);\nconst licRows = allLic.map((l) => ({\nkey: l.key, customer: l.customer, server: l.server, plan: l.plan, expires: l.expires,\nstatus: l.active ? 'Active' : 'Deactivated', statusStyle: pill(l.active ? 'Active' : 'Deactivated'),\nbtnLabel: l.active ? 'Deactivate' : 'Activate',\nbtnStyle: 'height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; ' + (l.active ? 'border: 1px solid #f3b4b8; background: #fff; color: #c0262d' : 'border: 1px solid #b9cdf7; background: #eef3fe; color: #1f5eea'),\ntoggle: () => {\nconst d = JSON.parse(JSON.stringify(db)); setLicActive(d, l.key, !l.active);\nthis.commit(d); this.flash((l.active ? 'Deactivated ' : 'Activated ') + l.key);\n}\n}));\nconst accBans = Object.keys(db.users).filter((u) => db.users[u].banned).map((u) => ({\nid: 'acc-' + u, player: u, reason: db.users[u].banned.reason, server: 'Panel account', date: db.users[u].banned.date, type: 'Account', typeStyle: 'background: #fde2e2; color: #c0262d; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px',\nunban: () => { const d = JSON.parse(JSON.stringify(db)); d.users[u].banned = null; this.commit(d); this.flash(u + ' unbanned'); }\n}));\nconst playerBans = db.bans.map((b) => Object.assign({}, b, {\ntype: 'Player', typeStyle: 'background: #fef3c7; color: #a16207; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px',\nunban: () => { const d = JSON.parse(JSON.stringify(db)); d.bans = d.bans.filter((x) => x.id !== b.id); this.commit(d); this.flash(b.player + ' unbanned'); }\n}));\nconst bans = accBans.concat(playerBans);\nconst cq = st.custQ.trim().toLowerCase();\nconst customersAll = Object.keys(db.users).map((u) => {\nconst acc = db.users[u];\nconst spent = acc.invoices.filter((x) => x.status === 'Paid').reduce((a, x) => a + x.amount, 0);\nconst status = acc.banned ? 'Banned' : 'Active';\nreturn { name: u, initial: u.charAt(0).toUpperCase(), via: acc.via === 'discord' ? 'Discord' : 'Password', count: acc.licenses.length, spent: fmt(spent), avatarStyle: avatar(acc.via === 'discord', 42), status: status, statusStyle: pill(status === 'Banned' ? 'Revoked' : 'Active'), open: () => this.setState({ selCust: u, accBanReason: '', grantServer: '' }) };\n});\nconst customers = customersAll.filter((c) => !cq || c.name.toLowerCase().includes(cq));\nconst sel = st.selCust && db.users[st.selCust] ? db.users[st.selCust] : null;\nconst upd = (fn, msg) => { const d = JSON.parse(JSON.stringify(db)); fn(d.users[st.selCust], d); this.commit(d); if (msg) this.flash(msg); };\nconst cu = sel ? (() => {\nconst spent = sel.invoices.filter((x) => x.status === 'Paid').reduce((a, x) => a + x.amount, 0);\nreturn { name: st.selCust, initial: st.selCust.charAt(0).toUpperCase(), avatarStyle: avatar(sel.via === 'discord', 64) + '; font-size: 24px', via: sel.via === 'discord' ? 'Discord' : 'Password',\njoined: new Date(sel.created).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), spent: fmt(spent),\nstatus: sel.banned ? 'Banned' : 'Active', statusStyle: pill(sel.banned ? 'Revoked' : 'Active'), isBanned: !!sel.banned, notBanned: !sel.banned,\nbanReason: sel.banned ? sel.banned.reason : '', banDate: sel.banned ? sel.banned.date : '', noLic: sel.licenses.length === 0, noInv: sel.invoices.length === 0 };\n})() : { name: '', initial: '', avatarStyle: '', via: '', joined: '', spent: '', status: '', statusStyle: '', isBanned: false, notBanned: true, banReason: '', banDate: '', noLic: true, noInv: true };\nconst cuLic = sel ? sel.licenses.map((l, i) => ({\nkey: l.key, server: l.server, plan: l.plan, expires: l.expires, status: l.active ? 'Active' : 'Deactivated', statusStyle: pill(l.active ? 'Active' : 'Deactivated'),\nbtnLabel: l.active ? 'Deactivate' : 'Activate',\nbtnStyle: 'height: 30px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; ' + (l.active ? 'border: 1px solid #f3b4b8; background: #fff; color: #c0262d' : 'border: 1px solid #b9cdf7; background: #eef3fe; color: #1f5eea'),\ntoggle: () => upd((a, d) => { setLicActive(d, l.key, !l.active); }, (l.active ? 'Deactivated ' : 'Activated ') + l.key),\nextend: () => upd((a) => { const base = Math.max(Date.now(), l.expTs || Date.now()); const nd = new Date(base + 30 * 864e5); a.licenses[i].expTs = nd.getTime(); a.licenses[i].expires = nd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }, 'Extended ' + l.key + ' by 30 days')\n})) : [];\nconst cuInv = sel ? sel.invoices.slice().reverse().map((i) => ({ id: i.id, item: 'BLOW ' + i.plan + ' \u2014 ' + i.server, date: i.date, amount: fmt(i.amount), status: i.status, statusStyle: pill(i.status) })) : [];\nconst displayName = isOwner ? 'kapy0022' : (st.me || '');\nconst isRegister = st.mode === 'register';\n\nreturn {\n// login\nisLogin: st.screen === 'login', isApp: st.screen !== 'login' && !(st.screen === 'client' && me && me.banned),\nformTitle: isRegister ? 'Create account' : 'Sign in',\nformSub: isRegister ? 'Pick a username and password. It takes 5 seconds.' : 'Welcome back. Log in to your BLOW account.',\nsubmitLabel: isRegister ? 'Create account' : 'Sign in',\nswitchText: isRegister ? 'Already have an account?' : 'No account?',\nswitchLink: isRegister ? 'Sign in' : 'Create one',\npwAuto: isRegister ? 'new-password' : 'current-password',\ntoggleMode: () => this.setState({ mode: isRegister ? 'login' : 'register', err: '' }),\nuser: st.user, pass: st.pass, err: st.err, hasErr: !!st.err, remember: st.remember,\nonUser: (e) => this.setState({ user: e.target.value, err: '' }),\nonPass: (e) => this.setState({ pass: e.target.value, err: '' }),\nonRemember: (e) => this.setState({ remember: e.target.checked }),\nsubmit: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst name = st.user.trim();\nif (!name || !st.pass) { this.setState({ err: 'Enter your username and password.' }); return; }\nconst h = this.hash(name.toLowerCase() + ':' + st.pass);\nif (name.toLowerCase() === 'kapy0022') {\nif (h === OWNER) { this.signIn('kapy0022', 'owner', st.remember); } else { this.setState({ err: 'Wrong password.' }); }\nreturn;\n}\nif (!/^[A-Za-z0-9_.-]{3,24}$/.test(name)) { this.setState({ err: 'Username: 3\u201324 letters, numbers, _ . -' }); return; }\nconst acc = db.users[name];\nif (isRegister) {\nif (acc) { this.setState({ err: 'That username is taken.' }); return; }\nif (st.pass.length < 6) { this.setState({ err: 'Password must be at least 6 characters.' }); return; }\nconst d = JSON.parse(JSON.stringify(db));\nd.users[name] = { pass: h, via: 'password', created: Date.now(), licenses: [], invoices: [] };\nthis.save(d); this.setState({ db: d }); this.signIn(name, 'client', st.remember); return;\n}\nif (!acc) { this.setState({ err: 'No account with that username. Create one below.' }); return; }\nif (acc.via === 'discord') { this.setState({ err: 'This account uses Discord. Use \u201cContinue with Discord\u201d.' }); return; }\nif (acc.pass !== h) { this.setState({ err: 'Wrong password.' }); return; }\nif (acc.banned) { this.setState({ err: 'This account is banned: ' + acc.banned.reason }); return; }\nthis.signIn(name, 'client', st.remember);\n},\n// discord\nopenDiscord: () => this.setState({ discord: 'idle', discordName: '' }),\nshowDiscord: !!st.discord, discordIdle: st.discord === 'idle', discordBusy: st.discord === 'busy',\ndiscordName: st.discordName, onDiscordName: (e) => this.setState({ discordName: e.target.value }),\ncloseDiscord: () => this.setState({ discord: null }),\ndiscordConfirm: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst raw = st.discordName.trim().replace(/[^A-Za-z0-9_.]/g, '');\nif (!raw) return;\nif (raw.toLowerCase() === 'kapy0022') { this.setState({ discord: null, err: 'The owner account signs in with its password.' }); return; }\nthis.setState({ discord: 'busy' });\nclearTimeout(this._d);\nthis._d = setTimeout(() => {\nconst d = JSON.parse(JSON.stringify(this.state.db));\nconst existing = d.users[raw];\nif (existing && existing.via !== 'discord') { this.setState({ discord: null, err: 'That username already has a password account.' }); return; }\nif (existing && existing.banned) { this.setState({ discord: null, err: 'This account is banned: ' + existing.banned.reason }); return; }\nif (!existing) d.users[raw] = { pass: null, via: 'discord', created: Date.now(), licenses: [], invoices: [] };\nthis.save(d); this.setState({ db: d }); this.signIn(raw, 'client', this.state.remember);\n}, 1200);\n},\nlogout: () => { this.saveSession(null); this.setState({ screen: 'login', me: '', pass: '', mode: 'login' }); },\n// shell\npanelTag: isOwner ? 'OWNER' : 'PANEL', displayName: displayName,\ninitial: (displayName.charAt(0) || '?').toUpperCase(),\navatarStyle: avatar(!isOwner && me && me.via === 'discord', 34),\nroleLabel: isOwner ? 'Owner \u00b7 full access' : (me && me.via === 'discord' ? 'Customer \u00b7 Discord' : 'Customer'),\nnav: nav,\n// client\ncOverview: !isOwner && st.ctab === 'overview', cLicenses: !isOwner && st.ctab === 'licenses',\ncShop: !isOwner && st.ctab === 'shop', cBilling: !isOwner && st.ctab === 'billing',\ngoLicenses: () => this.setState({ ctab: 'licenses' }), goShop: () => this.setState({ ctab: 'shop' }),\nnoLicenses: myLic.length === 0, hasLicenses: myLic.length > 0,\nwelcomeSub: myLic.length ? 'Here\u2019s the state of your servers.' : 'Your account is ready. Let\u2019s protect your first server.',\nmyLicenses: myLicenses, myActiveCount: activeMine.length, myPlan: best || '\u2014',\nnextRenewal: activeMine.length ? activeMine.map((l) => l).sort((a, b) => a.expTs - b.expTs)[0].expires : '\u2014',\nmySpent: fmt(myInv.filter((x) => x.status === 'Paid').reduce((a, x) => a + x.amount, 0)),\nmyInvoices: myInv.slice().reverse().map((i) => ({ id: i.id, item: 'BLOW ' + i.plan + ' \u2014 ' + i.server, date: i.date, amount: fmt(i.amount), status: i.status, statusStyle: pill(i.status) })),\nnoInvoices: myInv.length === 0, hasInvoices: myInv.length > 0,\nplans: plans,\nshowModal: !!st.pending, pending: st.pending ? { name: st.pending.name, price: fmt(st.pending.price) } : { name: '', price: '' },\nsrvName: st.srvName, onSrv: (e) => this.setState({ srvName: e.target.value }),\ncloseModal: () => this.setState({ pending: null }),\nconfirmBuy: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst p = st.pending; if (!p || !me) return;\nconst srv = st.srvName.trim() || 'My Server';\nconst seg = () => Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X');\nconst key = 'BLOW-' + seg() + '-' + seg() + '-' + seg();\nconst d = JSON.parse(JSON.stringify(db));\nd.seq = (d.seq || 1000) + 1;\nconst exp = new Date(); exp.setDate(exp.getDate() + 30);\nd.users[st.me].licenses.push({ key: key, server: srv, plan: p.name, expires: this.today(30), expTs: exp.getTime(), active: true, resets: 0 });\nd.users[st.me].invoices.push({ id: 'TX-' + d.seq, plan: p.name, server: srv, key: key, amount: p.price, method: 'Card', date: this.today(0), ts: Date.now(), status: 'Paid' });\nd.tseq = (d.tseq || 100) + 1; d.tickets = d.tickets || [];\nd.tickets.push({ id: d.tseq, user: st.me, category: 'Purchase', subject: 'Order TX-' + d.seq + ' \u2014 BLOW ' + p.name, status: 'open', created: Date.now(), updated: Date.now(), msgs: [{ from: 'system', ts: Date.now(), text: st.me + ' bought BLOW ' + p.name + ' (' + fmt(p.price) + ') for ' + srv + '. Key: ' + key }] });\nthis.commit(d, { pending: null, ctab: 'licenses' });\nthis.flash('BLOW ' + p.name + ' activated for ' + srv);\n},\n// owner\noOverview: isOwner && st.otab === 'overview', oTx: isOwner && st.otab === 'tx', oLic: isOwner && st.otab === 'lic',\noBans: isOwner && st.otab === 'bans', oUsers: isOwner && st.otab === 'users',\ngoTx: () => this.setState({ otab: 'tx' }),\nq: st.q, onQ: (e) => this.setState({ q: e.target.value }),\ntxFiltered: txFiltered, txEmpty: txFiltered.length === 0, txEmptyText: q ? 'No transactions match \u201c' + st.q + '\u201d.' : 'No transactions yet.',\nlatestTx: txRows.slice(0, 5), txEmptyAll: txRows.length === 0, txCount: allTx.length,\nrevenue: fmt(revenue), activeLic: allLic.filter((l) => l.active).length, custCount: customersAll.length, banCount: bans.length,\nallLic: licRows, licEmpty: licRows.length === 0,\nbans: bans, bansEmpty: bans.length === 0,\nbanPlayer: st.banPlayer, banReason: st.banReason, banServer: st.banServer,\nonBanPlayer: (e) => this.setState({ banPlayer: e.target.value }),\nonBanReason: (e) => this.setState({ banReason: e.target.value }),\nonBanServer: (e) => this.setState({ banServer: e.target.value }),\naddBan: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst pl = st.banPlayer.trim(); if (!pl) { this.flash('Enter a player name'); return; }\nconst d = JSON.parse(JSON.stringify(db));\nd.bans.unshift({ id: 'b' + Date.now(), player: pl, reason: st.banReason.trim() || 'Manual ban', server: st.banServer.trim() || '\u2014', date: this.today(0), ts: Date.now() });\nthis.commit(d, { banPlayer: '', banReason: '', banServer: '' }); this.flash(pl + ' banned');\n},\noGen: isOwner && st.otab === 'gen',\ngenPlan: st.genPlan, genDays: st.genDays, genQty: st.genQty, genNote: st.genNote,\nonGenPlan: (e) => this.setState({ genPlan: e.target.value }), onGenDays: (e) => this.setState({ genDays: e.target.value }),\nonGenQty: (e) => this.setState({ genQty: e.target.value }), onGenNote: (e) => this.setState({ genNote: e.target.value }),\ngenKeys: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst qty = Math.max(1, Math.min(500, parseInt(st.genQty, 10) || 1));\nconst days = Math.max(1, Math.min(3650, parseInt(st.genDays, 10) || 30));\nconst d = JSON.parse(JSON.stringify(db)); d.keys = d.keys || [];\nconst existing = {}; d.keys.forEach((k) => { existing[k.key] = 1; }); Object.keys(d.users).forEach((u) => d.users[u].licenses.forEach((l) => { existing[l.key] = 1; }));\nconst seg = () => Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X');\nconst made = [];\nwhile (made.length < qty) { const key = 'BLOW-' + seg() + '-' + seg() + '-' + seg(); if (existing[key]) continue; existing[key] = 1; made.push(key); d.keys.push({ key: key, plan: st.genPlan, days: days, note: st.genNote.trim(), created: this.today(0), active: true, claimedBy: null }); }\nthis.commit(d, { lastGen: made, copied: false, genFilter: 'all' }); this.flash('Generated ' + qty + ' ' + st.genPlan + ' key(s)');\n},\nhasLastGen: st.lastGen.length > 0, lastGenText: st.lastGen.join('\\n'),\nlastGenTitle: 'Just generated: ' + st.lastGen.length + ' key(s)', copyLabel: st.copied ? 'Copied \u2713' : 'Copy all',\ncopyLast: () => { try { navigator.clipboard.writeText(st.lastGen.join('\\n')).then(() => this.setState({ copied: true }), () => this.flash('Select the keys and copy them manually')); } catch (err) { this.flash('Select the keys and copy them manually'); } },\ngenFilters: genFilters, genRows: genRows, genEmpty: genRows.length === 0,\nredeemKey: st.redeemKey, redeemServer: st.redeemServer, redeemErr: st.redeemErr, hasRedeemErr: !!st.redeemErr,\nonRedeemKey: (e) => this.setState({ redeemKey: e.target.value, redeemErr: '' }), onRedeemServer: (e) => this.setState({ redeemServer: e.target.value }),\nredeem: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst code = st.redeemKey.trim().toUpperCase();\nconst k = keys.find((x) => x.key === code);\nif (!code) { this.setState({ redeemErr: 'Paste your license key.' }); return; }\nif (!k) { this.setState({ redeemErr: 'This key doesn\u2019t exist.' }); return; }\nif (!k.active) { this.setState({ redeemErr: 'This key has been deactivated.' }); return; }\nif (k.claimedBy) { this.setState({ redeemErr: 'This key was already used.' }); return; }\nconst d = JSON.parse(JSON.stringify(db));\nconst nd = new Date(Date.now() + k.days * 864e5);\nconst srv = st.redeemServer.trim() || 'My Server';\nd.keys.forEach((x) => { if (x.key === code) { x.claimedBy = st.me; } });\nd.seq = (d.seq || 1000) + 1;\nd.users[st.me].licenses.push({ key: code, server: srv, plan: k.plan, expires: nd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), expTs: nd.getTime(), active: true, resets: 0 });\nd.users[st.me].invoices.push({ id: 'TX-' + d.seq, plan: k.plan, server: srv, key: code, amount: 0, method: 'Key', date: this.today(0), ts: Date.now(), status: 'Granted' });\nthis.commit(d, { redeemKey: '', redeemServer: '', redeemErr: '' }); this.flash(k.plan + ' activated for ' + srv);\n},\ncTickets: !isOwner && st.ctab === 'tickets', oTickets: isOwner && st.otab === 'tickets',\ntList: tList, tListEmpty: tList.length === 0, tFilters: tFilters,\nhasTSel: !!tSelObj, noTSel: !tSelObj, ts: tsv, tMsgs: tMsgs,\nreplyText: st.replyText, onReply: (e) => this.setState({ replyText: e.target.value }),\nsendReply: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst txt = st.replyText.trim(); if (!txt || !tSelObj) return;\nmutT(tSelObj.id, (t) => { t.msgs.push({ from: isOwner ? 'owner' : 'user', ts: Date.now(), text: txt }); t.status = isOwner ? 'answered' : 'open'; t.updated = Date.now(); t.seenByUser = !isOwner; });\nthis.setState({ replyText: '' }); this.flash(isOwner ? 'Reply sent to ' + tSelObj.user : 'Message sent');\n},\nshowNewTicket: st.showNewTicket, newTicketOpen: () => this.setState({ showNewTicket: true, tErr: '' }), newTicketClose: () => this.setState({ showNewTicket: false }),\ntCat: st.tCat, tSubj: st.tSubj, tMsg: st.tMsg, tErr: st.tErr, hasTErr: !!st.tErr,\nonTCat: (e) => this.setState({ tCat: e.target.value }), onTSubj: (e) => this.setState({ tSubj: e.target.value, tErr: '' }), onTMsg: (e) => this.setState({ tMsg: e.target.value, tErr: '' }),\naskPurchase: () => this.setState({ ctab: 'tickets', showNewTicket: true, tCat: 'Purchase', tSel: '' }),\ncreateTicket: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nif (!st.tSubj.trim() || !st.tMsg.trim()) { this.setState({ tErr: 'Add a subject and a message.' }); return; }\nconst d = JSON.parse(JSON.stringify(db)); d.tseq = (d.tseq || 100) + 1; d.tickets = d.tickets || [];\nd.tickets.push({ id: d.tseq, user: st.me, category: st.tCat, subject: st.tSubj.trim(), status: 'open', created: Date.now(), updated: Date.now(), seenByUser: true, msgs: [{ from: 'user', ts: Date.now(), text: st.tMsg.trim() }] });\nthis.commit(d, { showNewTicket: false, tSubj: '', tMsg: '', tSel: d.tseq }); this.flash('Ticket #' + d.tseq + ' sent');\n},\nopenTickets: openCount,\noVideos: isOwner && st.otab === 'videos',\nvideos: (db.videos || []).map((x, i, arr) => {\nlet host = ''; try { host = new URL(x.url).hostname.replace(/^www\\./, ''); } catch (er) {}\nreturn { title: x.title, cat: x.cat, desc: x.desc || '\u2014', url: x.url, host: host,\nremove: () => { const d = JSON.parse(JSON.stringify(db)); d.videos = (d.videos || []).filter((y) => y.id !== x.id); this.commit(d); this.flash('Video deleted'); },\nup: () => { if (i === 0) return; const d = JSON.parse(JSON.stringify(db)); const v2 = d.videos; const tmp = v2[i - 1]; v2[i - 1] = v2[i]; v2[i] = tmp; this.commit(d); } };\n}),\nvEmpty: !(db.videos || []).length,\nvTitle: st.vTitle, vCat: st.vCat, vUrl: st.vUrl, vDesc: st.vDesc, vErr: st.vErr, hasVErr: !!st.vErr,\nonVTitle: (e) => this.setState({ vTitle: e.target.value, vErr: '' }), onVCat: (e) => this.setState({ vCat: e.target.value }),\nonVUrl: (e) => this.setState({ vUrl: e.target.value, vErr: '' }), onVDesc: (e) => this.setState({ vDesc: e.target.value }),\naddVideo: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst url = st.vUrl.trim();\nif (!st.vTitle.trim()) { this.setState({ vErr: 'Give the video a title.' }); return; }\nlet ok = false; try { const u = new URL(url); ok = u.protocol === 'https:' || u.protocol === 'http:'; } catch (er) {}\nif (!ok) { this.setState({ vErr: 'Paste a full link that starts with https://' }); return; }\nconst d = JSON.parse(JSON.stringify(db)); d.videos = d.videos || [];\nd.videos.unshift({ id: 'v' + Date.now(), title: st.vTitle.trim(), cat: st.vCat, url: url, desc: st.vDesc.trim(), ts: Date.now() });\nthis.commit(d, { vTitle: '', vUrl: '', vDesc: '' }); this.flash('Video added \u2014 it\u2019s on the website now');\n},\ncustomers: customers, custEmpty: customers.length === 0,\ncustEmptyText: cq ? 'No customer matches \u201c' + st.custQ + '\u201d.' : 'No customer accounts yet.',\ncustQ: st.custQ, onCustQ: (e) => this.setState({ custQ: e.target.value }),\noUsersList: isOwner && st.otab === 'users' && !sel, oUserDetail: isOwner && st.otab === 'users' && !!sel,\ncloseCust: () => this.setState({ selCust: '' }),\ncu: cu, cuLic: cuLic, cuInv: cuInv,\naccBanReason: st.accBanReason, onAccBanReason: (e) => this.setState({ accBanReason: e.target.value }),\nbanAcc: (e) => { if (e && e.preventDefault) e.preventDefault(); upd((a) => { a.banned = { reason: st.accBanReason.trim() || 'Banned by owner', date: this.today(0), ts: Date.now() }; }, st.selCust + ' banned'); this.setState({ accBanReason: '' }); },\nunbanAcc: () => upd((a) => { a.banned = null; }, st.selCust + ' unbanned'),\ngrantPlan: st.grantPlan, grantServer: st.grantServer, grantDays: st.grantDays,\nonGrantPlan: (e) => this.setState({ grantPlan: e.target.value }),\nonGrantServer: (e) => this.setState({ grantServer: e.target.value }),\nonGrantDays: (e) => this.setState({ grantDays: e.target.value }),\ngrant: (e) => {\nif (e && e.preventDefault) e.preventDefault();\nconst days = Math.max(1, Math.min(3650, parseInt(st.grantDays, 10) || 30));\nconst srv = st.grantServer.trim() || 'Granted server';\nconst seg = () => Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X');\nconst key = 'BLOW-' + seg() + '-' + seg() + '-' + seg();\nconst d = JSON.parse(JSON.stringify(db)); d.seq = (d.seq || 1000) + 1;\nconst nd = new Date(Date.now() + days * 864e5);\nconst exp = nd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });\nd.users[st.selCust].licenses.push({ key: key, server: srv, plan: st.grantPlan, expires: exp, expTs: nd.getTime(), active: true, resets: 0 });\nd.users[st.selCust].invoices.push({ id: 'TX-' + d.seq, plan: st.grantPlan, server: srv, key: key, amount: 0, method: 'Owner', date: this.today(0), ts: Date.now(), status: 'Granted' });\nthis.commit(d, { grantServer: '' }); this.flash('Granted ' + st.grantPlan + ' (' + days + ' days) to ' + st.selCust);\n},\nisBannedScreen: st.screen === 'client' && !!(me && me.banned), myBanReason: me && me.banned ? me.banned.reason : '',\ntoast: st.toast, hasToast: !!st.toast\n};\n}\n}\n", 'root'); };
+
+(async function () {
+  var KEY = 'blowac-db';
+  var last = null;
+  var setRaw = Storage.prototype.setItem;
+  function push(text) {
+    return fetch('/api/db', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text }).catch(function () {});
+  }
+  async function pull() {
+    try {
+      var r = await fetch('/api/db', { cache: 'no-store' });
+      if (!r.ok) return;
+      var text = await r.text();
+      if (!text || text === 'null' || text === '{}') {
+        var local = localStorage.getItem(KEY);
+        if (local && last === null) { last = local; push(local); }
+        return;
+      }
+      if (text !== last) {
+        last = text;
+        setRaw.call(localStorage, KEY, text);
+        window.dispatchEvent(new CustomEvent('blowac-sync'));
+      }
+    } catch (e) {}
+  }
+  // Orice salvare din panou ajunge si pe serverul site-ului (BLOW_SITE\data\db.json).
+  Storage.prototype.setItem = function (k, v) {
+    setRaw.call(this, k, v);
+    if (this === localStorage && k === KEY) { last = v; push(v); }
+  };
+  await pull();
+  setInterval(pull, 4000);
+  window.__blowMount();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOW Anticheat</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#f3f5f9}
+a{color:inherit;text-decoration:none}
+.nv a:hover{color:#1f5eea}
+.pb:hover{background:#1748c4 !important}.sb:hover{border-color:#1f5eea !important;color:#1f5eea !important}
+.cd{transition:box-shadow .2s,transform .2s}.cd:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(20,40,90,.28) !important}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.35}}.pl{animation:pl 1.6s infinite}
+@keyframes nav{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+header nav{animation:nav .7s cubic-bezier(.2,.8,.2,1) both}.fl{animation:fl 4s ease-in-out infinite}
+html.rvon .rv{opacity:0;transform:translateY(46px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+html.rvon .rv.fr{transform:translateX(90px) rotate(2deg) scale(.95)}
+html.rvon .rv.in{opacity:1;transform:none}
+html.rvon .rv.st{opacity:1;transform:none;perspective:900px}
+html.rvon .rv.st>*{opacity:0;transform:translateY(40px) rotateX(14deg) scale(.97);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+html.rvon .rv.st.in>*{opacity:1;transform:none}
+.rv.st>*:nth-child(2){transition-delay:.08s}.rv.st>*:nth-child(3){transition-delay:.16s}.rv.st>*:nth-child(4){transition-delay:.24s}.rv.st>*:nth-child(5){transition-delay:.32s}.rv.st>*:nth-child(6){transition-delay:.4s}.rv.st>*:nth-child(7){transition-delay:.48s}
+html.rvon .rv.st.in>.cd:hover{transform:translateY(-4px);transition-delay:0s}
+.rv.in .dr path{stroke-dasharray:120;animation:draw 1.4s ease-out .5s both}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html.rvon .rv,html.rvon .rv.st>*{opacity:1 !important;transform:none !important}}
+.theme{--bg:#f3f5f9;--card:#ffffff;--nav:rgba(255,255,255,.9);--code:#f8fafc;--tx:#111827;--tx2:#3d4656;--mu:#5b6575;--bd:#e3e8ef;--bd2:#d5dce6;--tint:#eef3fe;--tintbd:#b9cdf7;--tinttx:#1f3f8f}
+.theme.dk{--bg:#121315;--card:#1c1d20;--nav:rgba(28,29,32,.88);--code:#161719;--tx:#f2f3f5;--tx2:#d0d2d6;--mu:#a0a4ab;--bd:#2c2e32;--bd2:#383a3f;--tint:#1d2a45;--tintbd:#4a72d6;--tinttx:#c2d3ff}
+.theme .nv a{color:var(--tx2);transition:background .2s,color .2s}.theme .nv a:hover{color:#1f5eea;background:var(--tint)}
+.theme.dk .cd:hover{box-shadow:0 18px 40px -18px rgba(0,0,0,.7) !important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc-template">
+
+<div class="theme {{ themeCls }}" style="font-family: 'Geist', system-ui, sans-serif; color: var(--tx); background: var(--bg); transition: background-color .35s, color .35s; min-height: 100vh; position: relative; overflow: hidden">
+<div style="position: absolute; left: 50%; top: -200px; width: 1100px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(47,111,237,.08), transparent); pointer-events: none"></div>
+<header style="position: sticky; top: 0; z-index: 20; padding: 16px 24px 0">
+<nav style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: var(--nav); backdrop-filter: blur(14px); border: 1px solid var(--bd); border-radius: 16px; padding: 10px 10px 10px 18px; box-shadow: 0 10px 30px -16px rgba(20,40,90,.3)">
+<a href="#home" style="flex: 1 1 0; min-width: max-content; display: flex; align-items: center; gap: 9px"><svg viewBox="100 140 830 750" width="26" height="23" fill="#1f5eea" aria-hidden="true"><polygon points="550,150 510,295 260,555 112,632 172,468 400,225"/><polygon points="818,172 570,592 172,880 425,448"/><polygon points="912,392 868,540 622,800 472,872 533,710 762,465"/></svg><span style="font-weight: 700; font-size: 17px; letter-spacing: .3px">BLOW</span><span style="font-weight: 600; font-size: 10.5px; letter-spacing: 1.3px; color: #1f5eea; border: 1px solid var(--tintbd); background: var(--tint); padding: 2px 6px; border-radius: 5px">ANTICHEAT</span></a>
+<div class="nv" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; font-size: 14px; font-weight: 500; white-space: nowrap">
+<a href="#technology" style="padding: 8px 11px; border-radius: 8px">Technology</a><a href="#detections" style="padding: 8px 11px; border-radius: 8px">Detections</a><a href="#enterprise" style="padding: 8px 11px; border-radius: 8px">Pricing</a><a href="#support" style="padding: 8px 11px; border-radius: 8px">Support</a><a href="#founder" style="padding: 8px 11px; border-radius: 8px">Owner</a>
+</div>
+<div style="flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 14px; font-weight: 600">
+<button type="button" onClick="{{ toggle }}" aria-label="{{ toggleLabel }}" title="{{ toggleLabel }}" class="sb" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--bd2); background: var(--card); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{ light }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></sc-if>
+</button>
+<a href="/panel" class="sb" style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--bd2); background: var(--card); color: var(--tx)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ loginLabel }}</span></a>
+<a href="/panel" class="pb" style="height: 40px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #1f5eea; color: #fff; white-space: nowrap">Get BLOW</a>
+</div>
+</nav>
+</header>
+<section id="home" style=" scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 50px 24px 30px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; min-height: 480px">
+<div class="rv st" style="flex: 1 1 440px; min-width: 0">
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -1.6px">Next-generation anti-cheat.<br>Invisible defense.<br>Uncompromised fair play.</h1>
+<p style="margin: 22px 0 0; max-width: 470px; font-size: 16.5px; line-height: 1.6; color: var(--tx2)">BLOW Anticheat secures multiplayer games at the BLOW level with real-time behavioral defense and zero performance impact. Designed for modern competitive titles.</p>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; font-weight: 600">
+<a href="#" class="pb" style="background: #1f5eea; color: #fff; padding: 13px 20px; border-radius: 10px">Request Demo</a>
+<a href="#enterprise" class="sb" style="background: var(--card); border: 1px solid var(--bd2); color: var(--tx); padding: 12px 18px; border-radius: 10px">Read Technical Docs →</a>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: var(--mu)">Trusted by competitive multiplayer titles · Integration in minutes</p>
+</div>
+<div class="rv fr" style="flex: 1 1 460px; min-width: 0; position: relative; padding: 24px 0 24px 24px">
+<div style="position: absolute; left: 44px; right: -20px; top: 4px; bottom: 44px; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); transform: rotate(2.5deg); opacity: .55"></div>
+<div style="position: absolute; left: 34px; right: -10px; top: 14px; bottom: 34px; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); transform: rotate(1.2deg); opacity: .8"></div>
+<div style="position: relative; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px; box-shadow: 0 30px 60px -28px rgba(20,40,90,.4)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 13px; letter-spacing: .3px">BLOW ANTICHEAT DEMO</span></div>
+<div style="margin-top: 18px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; text-align: center">
+<div style="flex: 1; border: 1px solid var(--bd); border-radius: 9px; padding: 10px 6px; font-weight: 500">FiveM</div>
+<div style="flex: none; font-size: 10.5px; color: var(--mu); border: 1px solid var(--bd); border-radius: 6px; padding: 3px 6px">encrypted</div>
+<div style="flex: 1.2; border: 1px solid var(--tintbd); background: var(--tint); border-radius: 9px; padding: 10px 6px; font-weight: 600; color: var(--tinttx)">BLOW Servers</div>
+<span style="flex: none; color: #9aa3b2">→</span>
+<div style="flex: 1; border: 1px solid var(--bd); border-radius: 9px; padding: 10px 6px; font-weight: 500">Protected<br>Server</div>
+</div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--bd); border-radius: 9px; padding: 10px 12px"><span>System Latency: <b>&lt; 0.6ms</b></span><svg class="dr" width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><path d="M0 14 L8 12 L14 15 L22 8 L30 11 L38 6 L46 10 L54 4 L62 8 L70 5" fill="none" stroke="#1f5eea" stroke-width="1.6"/></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--bd); border-radius: 9px; padding: 10px 12px"><span>Memory Integrity: <b>100% Protected</b></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--bd); border-radius: 9px; padding: 10px 12px"><span>Threat Mitigation: <b>Active</b></span><i style="width: 7px; height: 7px; border-radius: 50%; background: #1f5eea; display: inline-block"></i></div>
+</div>
+</div>
+<div class="fl" style="position: absolute; right: -14px; top: 52%; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 10px 14px; font-size: 12.5px; box-shadow: 0 18px 40px -18px rgba(20,40,90,.45)"><div style="font-weight: 600">BLOW Driver: Active</div><svg class="dr" width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><path d="M0 14 L8 12 L14 15 L22 8 L30 11 L38 6 L46 10 L54 4 L62 8 L70 5" fill="none" stroke="#1f5eea" stroke-width="1.6"/></svg></div>
+</div>
+</div>
+</div>
+</section>
+<section id="technology" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 36px"><div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Technology &amp; Ring 0 BLOW Architecture</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu)">Deep-level system integrity, hardware-enforced protection, and behavioral AI.</p></div>
+<div class="rv st" style="margin: 40px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px">
+<div style="border: 1px solid var(--bd2); background: var(--card); border-radius: 10px; padding: 12px 22px; text-align: center; font-size: 14px; font-weight: 600">User Mode<div style="font-weight: 400; font-size: 12px; color: var(--mu)">(Ring 3)</div></div>
+<span style="color: #9aa3b2">—</span><span style="font-size: 11.5px; color: var(--mu); border: 1px solid var(--bd); background: var(--card); border-radius: 6px; padding: 4px 8px">Secure Encrypted API</span><span style="color: #9aa3b2">→</span>
+<div style="border: 1px solid var(--bd2); background: var(--card); border-radius: 10px; padding: 12px 22px; text-align: center; font-size: 14px; font-weight: 600; border-color: var(--tintbd); background: var(--tint); color: var(--tinttx); box-shadow: 0 0 0 4px rgba(31,94,234,.08)">BLOW Driver<div style="font-weight: 400; font-size: 12px; color: var(--mu)">(Ring 0)</div></div>
+<span style="color: #9aa3b2">→</span>
+<div style="border: 1px solid var(--bd2); background: var(--card); border-radius: 10px; padding: 12px 22px; text-align: center; font-size: 14px; font-weight: 600">Hardware<div style="font-weight: 600">Security Layer</div></div>
+</div>
+<div class="rv st" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 22px"><span style="width: 34px; height: 34px; border-radius: 9px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><h3 style="margin: 16px 0 8px; font-weight: 600; font-size: 16px">Ring 0 BLOW Driver</h3><p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--mu)">Direct BLOW-level monitoring, preventing driver signing bypasses and unauthorized memory reads.</p></div>
+<div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 22px"><span style="width: 34px; height: 34px; border-radius: 9px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><h3 style="margin: 16px 0 8px; font-weight: 600; font-size: 16px">Behavioral AI Engine</h3><p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--mu)">Machine learning analysis of input telemetry, hardware DMA exploits, and synthetic aim patterns.</p></div>
+<div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 22px"><span style="width: 34px; height: 34px; border-radius: 9px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3 style="margin: 16px 0 8px; font-weight: 600; font-size: 16px">Hardware-ID Ban System</h3><p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--mu)">Multi-factor hardware fingerprinting that thwarts ban evasion attempts across motherboard, CPU, and disk serials.</p></div>
+</div>
+<div class="rv" style="margin-top: 14px; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 22px">
+<div style="font-weight: 600; font-size: 15px">Performance Benchmark</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); text-align: center; font-weight: 600; font-size: 15px">
+<div style="padding: 12px; border-right: 1px solid var(--bd)">&lt; 0.8% CPU Overhead</div><div style="padding: 12px; border-right: 1px solid var(--bd)">24MB RAM Footprint</div><div style="padding: 12px">0 Impact on Game FPS</div>
+</div>
+</div>
+</div>
+</section>
+<section id="detections" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 36px"><div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Live Ban Center</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu); display: inline-flex; align-items: center; gap: 8px"><i class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block"></i>{{ lvSource }}</p></div>
+<div class="rv st" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px"><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px"><div style="font-size: 13px; color: var(--mu)">{{ lvL1 }}</div><div style="margin-top: 6px; font-weight: 600; font-size: 32px; letter-spacing: -.6px; color: #1f5eea">{{ lvActive }}</div></div><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px"><div style="font-size: 13px; color: var(--mu)">{{ lvL2 }}</div><div style="margin-top: 6px; font-weight: 600; font-size: 32px; letter-spacing: -.6px">{{ lvServers }}</div></div><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px"><div style="font-size: 13px; color: var(--mu)">{{ lvL3 }}</div><div style="margin-top: 6px; font-weight: 600; font-size: 32px; letter-spacing: -.6px">{{ lvBans }}</div></div><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px"><div style="font-size: 13px; color: var(--mu)">{{ lvL4 }}</div><div style="margin-top: 6px; font-weight: 600; font-size: 32px; letter-spacing: -.6px">{{ lvCustomers }}</div></div></div>
+<div class="rv" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 2.6 1 620px; min-width: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px; overflow-x: auto">
+<div style="font-weight: 600; font-size: 15px">Latest bans</div>
+<sc-if value="{{ lvNoBans }}" hint-placeholder-val="{{ false }}"><p style="margin: 18px 0 8px; color: var(--mu); font-size: 14px">No bans yet. When BLOW bans someone, it shows up here.</p></sc-if>
+<sc-if value="{{ lvHasBans }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 12px; min-width: 600px; font-size: 13.5px">
+<div style="display: grid; grid-template-columns: 1.1fr .7fr 1.6fr 1.1fr .7fr; gap: 12px; padding: 8px 0; color: var(--mu); font-weight: 500"><span>Name</span><span>Type</span><span>Reason</span><span>Where</span><span>When</span></div>
+<sc-for list="{{ lvRows }}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 1.1fr .7fr 1.6fr 1.1fr .7fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--bd); align-items: center"><b>{{ r.name }}</b><span><span style="{{ r.typeStyle }}">{{ r.type }}</span></span><span>{{ r.reason }}</span><span style="color: var(--tx2)">{{ r.where }}</span><span style="color: var(--mu)">{{ r.when }}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 18px 20px; font-size: 13.5px">
+<div style="font-weight: 600; font-size: 15px; margin-bottom: 6px">Top ban reasons</div>
+<sc-if value="{{ lvNoBans }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 4px; color: var(--mu)">Nothing yet.</p></sc-if>
+<sc-for list="{{ lvReasons }}" as="x" hint-placeholder-count="3">
+<div style="padding: 11px 0; border-top: 1px solid var(--bd)"><div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ x.reason }}</span><b>{{ x.pct }}</b></div><div style="margin-top: 7px; height: 6px; border-radius: 3px; background: var(--bd)"><div style="{{ x.bar }}"></div></div></div>
+</sc-for>
+</div>
+</div>
+</div></section>
+<section id="videos" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 36px">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Detections in action</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu)">Real clips of BLOW catching cheaters on FiveM servers.</p></div>
+<sc-if value="{{ vidEmpty }}" hint-placeholder-val="{{ false }}"><div class="rv" style="margin: 28px auto 0; max-width: 520px; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 28px; text-align: center; color: var(--mu)">Detection videos are coming soon.</div></sc-if>
+<div class="rv st" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<sc-for list="{{ vids }}" as="vd" hint-placeholder-count="3">
+<a href="{{ vd.url }}" target="_blank" rel="noopener noreferrer" class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); overflow: hidden; display: flex; flex-direction: column; color: var(--tx)">
+<span style="position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #0f172a"><span style="width: 58px; height: 58px; border-radius: 50%; background: #1f5eea; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 9px rgba(31,94,234,.25)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px">{{ vd.cat }}</span><span style="position: absolute; right: 12px; bottom: 10px; color: #b6c2d9; font-size: 12px">{{ vd.host }} ↗</span></span>
+<span style="padding: 14px 16px 16px; display: block"><b style="display: block; font-size: 15px">{{ vd.title }}</b><span style="display: block; margin-top: 4px; font-size: 13.5px; color: var(--mu)">{{ vd.desc }}</span></span>
+</a>
+</sc-for>
+</div>
+</div></section>
+<section id="enterprise" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 36px">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Setup &amp; Pricing</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu)">Install BLOW on your FiveM server in a few minutes, then pick the license that fits.</p></div>
+<div class="rv" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
+<div style="flex: 1 1 440px; min-width: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px 22px">
+<div style="font-weight: 600; font-size: 16px; margin-bottom: 6px">How to install</div>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--bd)"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); color: #1f5eea; border: 1px solid var(--tintbd); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><div><b style="font-size: 15px">Buy a license</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Pick a plan below and log in to the panel. Your license key appears in “My licenses”.</p></div></div>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--bd)"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); color: #1f5eea; border: 1px solid var(--tintbd); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><div><b style="font-size: 15px">Download the resource</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Download BLOW from the panel and put the <code style="font-family: 'Geist Mono', monospace; font-size: 13px">blow_anticheat</code> folder in your server’s <code style="font-family: 'Geist Mono', monospace; font-size: 13px">resources</code> folder.</p></div></div>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--bd)"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); color: #1f5eea; border: 1px solid var(--tintbd); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><div><b style="font-size: 15px">Add it to server.cfg</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Open server.cfg and add the line shown on the right.</p></div></div>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--bd)"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); color: #1f5eea; border: 1px solid var(--tintbd); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><div><b style="font-size: 15px">Restart the server</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Restart and BLOW starts protecting every player that joins.</p></div></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px 22px; display: flex; flex-direction: column">
+<div style="font-weight: 600; font-size: 16px">server.cfg</div>
+<div style="margin-top: 6px; font-size: 14px; color: var(--mu)">Add this line together with your other resources.</div>
+<div style="margin-top: 14px; border: 1px solid var(--bd); border-radius: 12px; overflow: hidden; background: var(--code); flex: 1">
+<div style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--bd)"><i style="width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; display: inline-block"></i><i style="width: 9px; height: 9px; border-radius: 50%; background: #febc2e; display: inline-block"></i><i style="width: 9px; height: 9px; border-radius: 50%; background: #28c840; display: inline-block"></i></div>
+<div style="padding: 18px 18px; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 2; color: var(--tx)"><div style="color: var(--mu)"># BLOW Anticheat</div><div><span style="color: #7c3aed">ensure</span> blow_anticheat</div></div>
+</div>
+</div>
+</div>
+<div class="rv st" style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<div class="cd" style="position: relative; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); ; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-weight: 600; font-size: 16px">Starter</div><div style="font-weight: 700; font-size: 38px; letter-spacing: -1px">€4.99<span style="font-size: 14px; font-weight: 500; color: var(--mu)"> / month</span></div><div style="font-size: 14px; color: var(--mu)">For a single server getting started.</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; flex: 1; padding-top: 6px; border-top: 1px solid var(--bd)"><div>✓ Core detections</div><div>✓ Auto kick &amp; ban</div><div>✓ Discord logs</div></div><a href="/panel" class="sb" style="background: var(--card); border: 1px solid var(--bd2); color: var(--tx); text-align: center; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 14px">Buy Starter</a></div>
+<div class="cd" style="position: relative; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); border: 1.5px solid #1f5eea; box-shadow: 0 0 0 4px rgba(31,94,234,.08); padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="position: absolute; top: 18px; right: 18px; background: #1f5eea; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 9px; border-radius: 999px">POPULAR</span><div style="font-weight: 600; font-size: 16px">Pro</div><div style="font-weight: 700; font-size: 38px; letter-spacing: -1px">€9.99<span style="font-size: 14px; font-weight: 500; color: var(--mu)"> / month</span></div><div style="font-size: 14px; color: var(--mu)">For servers that want full protection.</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; flex: 1; padding-top: 6px; border-top: 1px solid var(--bd)"><div>✓ Everything in Starter</div><div>✓ HWID bans</div><div>✓ Screenshot evidence</div><div>✓ Staff web panel</div></div><a href="/panel" class="pb" style="background: #1f5eea; color: #fff; text-align: center; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 14px">Buy Pro</a></div>
+<div class="cd" style="position: relative; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); ; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-weight: 600; font-size: 16px">Network</div><div style="font-weight: 700; font-size: 38px; letter-spacing: -1px">€14.99<span style="font-size: 14px; font-weight: 500; color: var(--mu)"> / month</span></div><div style="font-size: 14px; color: var(--mu)">For owners running several servers.</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; flex: 1; padding-top: 6px; border-top: 1px solid var(--bd)"><div>✓ Multiple servers</div><div>✓ Shared ban list</div><div>✓ Priority support</div></div><a href="/panel" class="sb" style="background: var(--card); border: 1px solid var(--bd2); color: var(--tx); text-align: center; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 14px">Buy Network</a></div>
+</div>
+</div></section>
+<section id="support" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 36px">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Support &amp; Tickets</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu)">Want to buy, need help with setup or think a ban was wrong? Open a ticket and the owner answers you in your panel.</p></div>
+<div class="rv st" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/></svg></span><h3 style="margin: 14px 0 6px; font-weight: 600; font-size: 16px">Purchase questions</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Plans, multiple servers, custom deals — ask before you buy.</p></div><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3 style="margin: 14px 0 6px; font-weight: 600; font-size: 16px">Setup help</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Stuck installing <code style="font-family: Geist Mono, monospace; font-size: 13px">blow_anticheat</code>? Send your server.cfg and we’ll fix it.</p></div><div class="cd" style="background: var(--card); border: 1px solid var(--bd); border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(20,40,90,.25); padding: 20px"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--tint); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f5eea" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><h3 style="margin: 14px 0 6px; font-weight: 600; font-size: 16px">Ban appeals</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--mu)">Think BLOW banned someone by mistake? Tell us and we review it.</p></div>
+</div>
+<div class="rv" style="margin-top: 18px; display: flex; justify-content: center"><a href="/panel" onClick="{{ goTickets }}" class="pb" style="display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 12px; background: #1f5eea; color: #fff; font-weight: 600; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Open a ticket</a></div>
+</div></section>
+<section id="founder" style="scroll-margin-top: 80px">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 36px 24px 60px">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto"><h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.2px; line-height: 1.1">Meet the Owner</h1><p style="margin: 12px 0 0; font-size: 16px; color: var(--mu)">The person behind BLOW Anticheat.</p></div>
+<div class="rv st" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: center">
+<div class="cd" style="flex: 0 1 440px; min-width: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(20,40,90,.45)">
+<svg viewBox="0 0 400 400" role="img" aria-label="kapybawara avatar: a capybara wearing a gaming headset" style="display: block; width: 100%; height: auto; border-radius: 10px; background: #1f5eea">
+<circle cx="200" cy="200" r="170" fill="#4b82ff" opacity=".35"/>
+<path d="M50 400 C60 330 120 300 200 300 C280 300 340 330 350 400 Z" fill="#7a4f2e"/>
+<ellipse cx="138" cy="104" rx="17" ry="14" fill="#7a4f2e"/><ellipse cx="262" cy="104" rx="17" ry="14" fill="#7a4f2e"/>
+<rect x="112" y="100" width="176" height="236" rx="74" fill="#a8703f"/>
+<rect x="128" y="206" width="144" height="124" rx="56" fill="#97633a"/>
+<path d="M132 230 Q200 214 268 230" fill="none" stroke="#7a4f2e" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M170 240 L184 247" stroke="#2a1a0f" stroke-width="6" stroke-linecap="round"/><path d="M230 240 L216 247" stroke="#2a1a0f" stroke-width="6" stroke-linecap="round"/>
+<path d="M200 252 L200 284" stroke="#2a1a0f" stroke-width="4" stroke-linecap="round"/>
+<path d="M200 284 Q186 296 172 288" fill="none" stroke="#2a1a0f" stroke-width="4" stroke-linecap="round"/><path d="M200 284 Q214 296 228 288" fill="none" stroke="#2a1a0f" stroke-width="4" stroke-linecap="round"/>
+<circle cx="150" cy="170" r="8" fill="#1a110a"/><circle cx="250" cy="170" r="8" fill="#1a110a"/><circle cx="152" cy="167" r="2.5" fill="#fff"/><circle cx="252" cy="167" r="2.5" fill="#fff"/>
+<path d="M134 150 Q148 142 164 150" fill="none" stroke="#2a1a0f" stroke-width="7" stroke-linecap="round"/><path d="M236 150 Q252 142 266 150" fill="none" stroke="#2a1a0f" stroke-width="7" stroke-linecap="round"/>
+<path d="M86 200 C86 70 314 70 314 200" fill="none" stroke="#15171c" stroke-width="18" stroke-linecap="round"/>
+<rect x="64" y="176" width="44" height="76" rx="18" fill="#15171c"/><rect x="292" y="176" width="44" height="76" rx="18" fill="#15171c"/>
+<rect x="72" y="190" width="10" height="48" rx="5" fill="#4b82ff"/><rect x="318" y="190" width="10" height="48" rx="5" fill="#4b82ff"/>
+<path d="M92 248 C98 298 128 312 158 304" fill="none" stroke="#15171c" stroke-width="7" stroke-linecap="round"/><circle cx="162" cy="302" r="9" fill="#15171c"/>
+</svg>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; max-width: 460px">
+<div style="display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #1f5eea; background: var(--tint); border: 1px solid var(--tintbd); padding: 5px 10px; border-radius: 7px">OWNER</div>
+<h2 style="margin: 16px 0 0; font-weight: 700; font-size: 40px; letter-spacing: -1px; line-height: 1.1">kapybawara</h2>
+<p style="margin: 6px 0 0; font-size: 16px; font-weight: 500; color: var(--tx2)">Owner &amp; Founder</p>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.7; color: var(--mu)">[A few lines about the founder: how BLOW started, what drives the project and why fair play matters.]</p>
+</div>
+</div>
+</div>
+</section>
+<footer style="position: relative; border-top: 1px solid var(--bd); background: var(--card)">
+<div class="nv" style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--mu)">
+<div style="display: flex; align-items: center; gap: 8px"><svg viewBox="100 140 830 750" width="20" height="18" fill="#9aa3b2" aria-hidden="true"><polygon points="550,150 510,295 260,555 112,632 172,468 400,225"/><polygon points="818,172 570,592 172,880 425,448"/><polygon points="912,392 868,540 622,800 472,872 533,710 762,465"/></svg><span>© 2026 BLOW Anticheat. All rights reserved.</span></div>
+<div style="display: flex; gap: 22px"><a href="#technology">Technology</a><a href="#enterprise">Docs</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+</div>
+</footer>
+</div>
+</template>
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/dc-runtime.js"></script>
+<script>
+window.BLOW_API = '/api';
+window.__blowMount = function () { BlowDC.mount('dc-template', "\nclass Component extends DCLogic {\nconstructor(...args) {\nsuper(...args);\nlet d = false;\ntry { d = localStorage.getItem('blowac-theme') === 'dark'; } catch (e) {}\nlet who = '';\ntry { const r = localStorage.getItem('blowac-session') || sessionStorage.getItem('blowac-session'); const ss = r ? JSON.parse(r) : null; if (ss) who = ss.role === 'owner' ? 'Owner panel' : (ss.user || ''); } catch (e) {}\nthis.state = { dark: d, who: who, db: this.readDb(), now: Date.now(), api: null };\n}\nreadDb() {\ntry { const r = localStorage.getItem('blowac-db'); const x = r ? JSON.parse(r) : null; if (x && x.users) return x; } catch (e) {}\nreturn { users: {}, bans: [], keys: [] };\n}\nfetchApi() {\nconst base = (typeof window !== 'undefined' && window.BLOW_API) || '/kapy_ac';\nconst get = (path) => fetch(base + path, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('api'); return r.json(); });\nPromise.all([get('/stats'), get('/bans'), get('/detections')])\n.then(([stats, bans, dets]) => { if (stats && typeof stats.online === 'number') this.setState({ api: { stats: stats, bans: Array.isArray(bans) ? bans : [], dets: Array.isArray(dets) ? dets : [] } }); })\n.catch(() => { if (this.state.api) this.setState({ api: null }); });\n}\ncomponentDidMount() {\nthis._onStorage = (e) => { if (!e || e.key === 'blowac-db' || e.key === 'blowac-session') this.setState({ db: this.readDb() }); };\ntry { window.addEventListener('storage', this._onStorage); } catch (e) {}\nthis._poll = setInterval(() => { this.setState({ db: this.readDb(), now: Date.now() }); this.fetchApi(); }, 5000);\nthis.fetchApi();\ntry {\nconst root = document.documentElement;\nroot.classList.add('rvon');\nthis.io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.12 });\ndocument.querySelectorAll('.rv').forEach((el) => this.io.observe(el));\n} catch (err) { document.documentElement.classList.remove('rvon'); }\n}\ncomponentWillUnmount() { if (this.io) this.io.disconnect(); clearInterval(this._poll); try { window.removeEventListener('storage', this._onStorage); } catch (e) {} }\nrenderVals() {\nconst dark = !!this.state.dark;\nconst db = this.state.db || { users: {}, bans: [] };\nconst users = db.users || {};\nconst lics = []; Object.keys(users).forEach((u) => (users[u].licenses || []).forEach((l) => lics.push(l)));\nconst activeL = lics.filter((l) => l.active && (!l.expTs || l.expTs > this.state.now));\nconst servers = {}; activeL.forEach((l) => { servers[(l.server || '').toLowerCase()] = 1; });\nconst allBans = [];\nObject.keys(users).forEach((u) => { const b = users[u].banned; if (b) allBans.push({ name: u, type: 'Account', reason: b.reason, where: 'BLOW panel', ts: b.ts || 0, date: b.date }); });\n(db.bans || []).forEach((b) => allBans.push({ name: b.player, type: 'Player', reason: b.reason, where: b.server, ts: b.ts || 0, date: b.date }));\nallBans.sort((x, y) => y.ts - x.ts);\nconst ago = (b) => { if (!b.ts) return b.date || '\u2014'; const s2 = Math.max(0, Math.round((this.state.now - b.ts) / 1000)); if (s2 < 60) return s2 + 's ago'; if (s2 < 3600) return Math.round(s2 / 60) + 'm ago'; if (s2 < 86400) return Math.round(s2 / 3600) + 'h ago'; return b.date; };\nconst lvRows = allBans.slice(0, 8).map((b) => ({ name: b.name, type: b.type, reason: b.reason, where: b.where, when: ago(b), typeStyle: 'font-weight: 700; font-size: 10.5px; letter-spacing: .4px; padding: 3px 8px; border-radius: 5px; ' + (b.type === 'Account' ? 'background: #fde2e2; color: #c0262d' : 'background: #ffe9d6; color: #c2560c') }));\nconst rc = {}; allBans.forEach((b) => { const k = (b.reason || 'Other').trim(); rc[k] = (rc[k] || 0) + 1; });\nconst lvReasons = Object.keys(rc).sort((x, y) => rc[y] - rc[x]).slice(0, 5).map((k) => { const pct = Math.round(rc[k] * 100 / allBans.length); return { reason: k, pct: pct + '%', bar: 'height: 6px; border-radius: 3px; background: #1f5eea; width: ' + pct + '%' }; });\n\nreturn {\ndark: dark,\nlight: !dark,\nthemeCls: dark ? 'dk' : '',\ngoTickets: () => { try { sessionStorage.setItem('blowac-goto', 'tickets'); } catch (e) {} },\nlvActive: activeL.length, lvServers: Object.keys(servers).length, lvBans: allBans.length, lvCustomers: Object.keys(users).length,\nvids: (db.videos || []).map((x) => { let host = ''; try { host = new URL(x.url).hostname.replace(/^www\\./, ''); } catch (er) {} return { title: x.title, cat: x.cat, desc: x.desc || '', url: x.url, host: host }; }), vidEmpty: !(db.videos || []).length,\nlvRows: lvRows, lvReasons: lvReasons, lvNoBans: allBans.length === 0, lvHasBans: allBans.length > 0,\nloginLabel: this.state.who ? (this.state.who === 'Owner panel' ? 'Owner panel' : 'Panel \u00b7 ' + this.state.who) : 'Log in',\ntoggleLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',\ntoggle: () => {\nconst next = !this.state.dark;\nthis.setState({ dark: next });\ntry { localStorage.setItem('blowac-theme', next ? 'dark' : 'light'); } catch (e) {}\n},\nlvSource: 'Live from the BLOW panel \u00b7 updates by itself', lvL1: 'Active licenses', lvL2: 'Protected servers', lvL3: 'Total bans', lvL4: 'Customers',\n...(this.state.api ? (() => {\nconst a = this.state.api, st = a.stats;\nconst sago = (ts) => { const s2 = Math.max(0, Math.round(this.state.now / 1000 - ts)); return s2 < 60 ? s2 + 's ago' : s2 < 3600 ? Math.round(s2 / 60) + 'm ago' : s2 < 86400 ? Math.round(s2 / 3600) + 'h ago' : new Date(ts * 1000).toLocaleDateString('en-GB'); };\nconst pillCss = (red) => 'font-weight: 700; font-size: 10.5px; letter-spacing: .4px; padding: 3px 8px; border-radius: 5px; ' + (red ? 'background: #fde2e2; color: #c0262d' : 'background: #ffe9d6; color: #c2560c');\nconst rc = {}; a.dets.forEach((x) => { rc[x.vector] = (rc[x.vector] || 0) + 1; });\nconst rows = a.bans.length\n? a.bans.map((b) => ({ name: b.name, type: b.permanent ? 'Permanent' : 'Temporary', reason: b.reason, where: 'FiveM server', when: sago(b.created), typeStyle: pillCss(b.permanent) }))\n: a.dets.map((x) => ({ name: x.name, type: x.level, reason: x.vector, where: x.action, when: sago(x.ts), typeStyle: pillCss(x.level === 'CRITIC') }));\nreturn {\nlvSource: 'Live from your FiveM server \u00b7 updates by itself',\nlvL1: 'Players online', lvL2: 'Protection modules', lvL3: 'Active bans', lvL4: 'Detections (24h)',\nlvActive: st.online + ' / ' + st.maxPlayers, lvServers: st.modulesActive + ' / ' + st.modulesTotal, lvBans: st.bans, lvCustomers: st.detections24h,\nlvRows: rows.slice(0, 8),\nlvReasons: Object.keys(rc).sort((x, y) => rc[y] - rc[x]).slice(0, 5).map((k) => { const pct = Math.round(rc[k] * 100 / a.dets.length); return { reason: k, pct: pct + '%', bar: 'height: 6px; border-radius: 3px; background: #1f5eea; width: ' + pct + '%' }; }),\nlvNoBans: rows.length === 0, lvHasBans: rows.length > 0\n};\n})() : {})\n};\n}\n}\n", 'root'); };
+
+(async function () {
+  var KEY = 'blowac-db';
+  var last = null;
+  var setRaw = Storage.prototype.setItem;
+  function push(text) {
+    return fetch('/api/db', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text }).catch(function () {});
+  }
+  async function pull() {
+    try {
+      var r = await fetch('/api/db', { cache: 'no-store' });
+      if (!r.ok) return;
+      var text = await r.text();
+      if (!text || text === 'null' || text === '{}') {
+        var local = localStorage.getItem(KEY);
+        if (local && last === null) { last = local; push(local); }
+        return;
+      }
+      if (text !== last) {
+        last = text;
+        setRaw.call(localStorage, KEY, text);
+        window.dispatchEvent(new CustomEvent('blowac-sync'));
+      }
+    } catch (e) {}
+  }
+  // Orice salvare din panou ajunge si pe serverul site-ului (BLOW_SITE\data\db.json).
+  Storage.prototype.setItem = function (k, v) {
+    setRaw.call(this, k, v);
+    if (this === localStorage && k === KEY) { last = v; push(v); }
+  };
+  await pull();
+  setInterval(pull, 4000);
+  window.__blowMount();
+})();
+
+</script>
+</body>
+</html>

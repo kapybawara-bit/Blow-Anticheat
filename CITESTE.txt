@@ -1,0 +1,40 @@
+BLOW SITE - doar pentru owner
+=============================
+
+PORNIRE
+-------
+Dublu-click pe start.bat. Se deschide o fereastra neagra (serverul site-ului)
+si browserul la http://localhost:8080/
+Cat timp fereastra e deschisa, site-ul merge. O inchizi = site-ul se opreste.
+Nu trebuie instalat nimic: foloseste PowerShell, care e deja in Windows.
+
+ADRESE
+------
+http://localhost:8080/          site-ul
+http://localhost:8080/panel     login, panou client, panou owner
+Owner: kapy0022 / kapypulpy020
+
+CHEIA PRIVATA (foarte important)
+--------------------------------
+private_key.xml este cheia care semneaza licentele. E ca o parola master.
+- Pastreaz-o DOAR aici, in BLOW_SITE. Nu o trimite si nu urca folderul BLOW_SITE nicaieri.
+- Fa-i o copie de siguranta. Daca o pierzi, licentele nu mai pot fi semnate si
+  toate serverele raman fara protectie pana generezi o cheie noua.
+
+UNDE SE SALVEAZA
+----------------
+data\db.json        conturi, licente, chei generate, tickete, videoclipuri, banuri din panou
+data\servers.json   ultimul raport al fiecarui server FiveM cu licenta
+Fa copie la folderul data\ din cand in cand.
+
+PORT
+----
+Daca 8080 e ocupat, schimba "port" in config.json (si la clienti in kapy_ac\server\config.lua:
+licenseApi = 'http://localhost:PORTUL_NOU').
+
+DACA NU PORNESTE
+----------------
+- Fereastra scrie "Portul este ocupat": schimba portul in config.json.
+- Windows intreaba de firewall: apasa "Allow".
+- Windows nu lasa scripturile: start.bat foloseste deja -ExecutionPolicy Bypass.
+  Daca tot nu merge, click dreapta pe server.ps1 > Properties > bifeaza "Unblock".
