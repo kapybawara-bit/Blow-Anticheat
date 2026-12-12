@@ -1,0 +1,5 @@
+# This project is a plain static site (no Hugo, no bundler): the pages live in www/.
+# Publishing only www/ also keeps server.ps1, data/ and private_key.xml off the public site.
+[build]
+  command = "echo 'Static site: no build step, publishing www/'"
+  publish = "www"
